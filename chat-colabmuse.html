@@ -5,6 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
+<link rel="manifest" id="appManifest" href="data:application/json;base64,eyJiYWNrZ3JvdW5kX2NvbG9yIjoiI2Y0ZjJlZCIsImRlc2NyaXB0aW9uIjoiTGEgcGxhdGFmb3JtYSBlbiB0aWVtcG8gcmVhbCBkZSBDb2xhYk11c2U6IGNoYXQsIHByb3llY3RvcywgdGFyZWFzLCBkZWNpc2lvbmVzIHkgbm90YXMgZGUgVG9ueSwgTm/DqSwgVG9ueSBTdGFyayB5IEFsZGFtaXIuIiwiZGlzcGxheSI6InN0YW5kYWxvbmUiLCJpY29ucyI6W3sicHVycG9zZSI6ImFueSIsInNpemVzIjoiMTkyeDE5MiIsInNyYyI6Imljb24tMTkyLnBuZyIsInR5cGUiOiJpbWFnZS9wbmcifSx7InB1cnBvc2UiOiJhbnkiLCJzaXplcyI6IjUxMng1MTIiLCJzcmMiOiJpY29uLTUxMi5wbmciLCJ0eXBlIjoiaW1hZ2UvcG5nIn0seyJwdXJwb3NlIjoibWFza2FibGUiLCJzaXplcyI6IjUxMng1MTIiLCJzcmMiOiJpY29uLTUxMi5wbmciLCJ0eXBlIjoiaW1hZ2UvcG5nIn1dLCJsYW5nIjoiZXMiLCJuYW1lIjoiQ2hhdCBDb2xhYk11c2UiLCJzY29wZSI6Ii4uLyIsInNob3J0X25hbWUiOiJDb2xhYk11c2UiLCJzdGFydF91cmwiOiIuLi9pbmRleC5odG1sIiwidGhlbWVfY29sb3IiOiIjZDk5YTJiIn0=" />
+<script>
+/* En GitHub Pages el manifest vive en la raíz del sitio (./manifest.json);
+   en el artefacto vive en assets/. Se prueba primero la raíz y, si no
+   responde, se queda el de assets/ que el enlace trae por defecto. */
+(function(){
+  try{
+    fetch("./manifest.json",{ method:"HEAD" }).then(function(r){
+      if (r && r.ok){
+        var l=document.getElementById("appManifest");
+        if (l) l.setAttribute("href","./manifest.json");
+      }
+    }).catch(function(){});
+  }catch(e){}
+})();
+</script>
+<meta name="theme-color" content="#f4f2ed" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAADs0lEQVR4nO3dQW4TQRCG0QniAAix4ygsuRTLLLkUS47CjkOwiGShRHEc/+OpqvZ7SzRpmfLnbisZyw9fPn/a4Fofqh8AswmIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICIfKx+ABf5/fNr9UMo8O3Hn+qH8LaHzl+6e5/dvNS5pI4B6eY1DUtq9x5IPWc0HE6vgBoOqJtuI+pyhHWbS39NjrMWO5B6rtBkaC0CYq76gJq8kibqMLrigDqMYLTyAVYGVP6fX0PtGOuPMEYTEJGygJxfOyocph2IiICI1ATk/Npd1UjtQEQERERARAREREBEBEREQEQERERARGZ8MvUS3x//PvuXX49fmqz2csFwtT5qPpWx7+/dXz7Z/3vvU7XvaucX3Dejks9pjD/Czj/fl1xwu9XevP69qzU0O6ALn4CSyy68cnpDgwMq3Fr2LWN0Q4MDooOpAV3xqj3zI/uudsWCczehqQHRhICICIiIgIhMDeiK3+Ge+ZF9V7tiwbl/2ZgaEE0MDuhdr9o3L953tXctOHf72UYHtF08+pLLLrxydD3b9IC2w7eWfd/cTK9nW+N2jifuByq5nWOdgHA/EPMIiIiAiAiIiICICIiIgIgIiIiAiNQE1OS7rlZSNVI7EBEBESkLyCm2o8Jh2oGICIhIZUBOsV3UjrF4B9JQqHyA9UdY+Qjm6jC6+oAYrUVAHV5J4zQZWs1N9a9xs/0lmqTzpMUOdNJqND11G1GvgLZ+A2ql4XB6HWHPONGeNOzmpHVAJ/dZUuduTmYEtN2goRFPT3/t3gMdQz17uceA1LOjuwtIPfu6r4DUs7t1vi/sPOncyF3sQOq5nfUDUs9NLR6Qem5t5YDUc4BlA1LPMdYMSD2HWTAg9RxptYDUc7ClAlLP8dYJSD0lFglIPVVWCEg9hWb/MVU65QbvQOrpYGpA6mliZEDq6WNeQOppZVhA6ulmUkDqaWjMBwvpadIOREMCIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIv8Aa6beRY2bPSUAAAAASUVORK5CYII=" />
 <title>Chat ColabMuse</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -260,6 +282,26 @@
   .send:disabled{opacity:.45;cursor:not-allowed}
   .send svg{width:1.25rem;height:1.25rem}
   .hint{margin:.45rem 0 0;font-size:.75rem;color:var(--ink-3)}
+  .typing{margin:.5rem 0 0;font-size:.82rem;font-weight:600;font-style:italic;color:var(--amber)}
+  .typing[hidden]{display:none}
+
+  /* ---------- Avisos: botón, toast ---------- */
+  .notify-btn{
+    border:1.5px solid var(--amber);background:var(--amber-soft);color:var(--amber);
+    border-radius:999px;padding:.3rem .75rem;font-size:.78rem;font-weight:800;min-height:2rem;
+  }
+  .notify-btn[hidden]{display:none}
+  .toast{
+    position:fixed;left:50%;transform:translateX(-50%);bottom:calc(1rem + env(safe-area-inset-bottom));
+    z-index:60;width:max-content;max-width:min(92vw,480px);
+    background:var(--mine);color:var(--mine-ink);border-radius:12px;
+    padding:.7rem .95rem;box-shadow:0 10px 30px rgba(0,0,0,.3);
+    display:flex;flex-direction:column;gap:.15rem;cursor:pointer;
+    font-size:.9rem;line-height:1.4;text-align:left;border:0;font-family:inherit;
+  }
+  .toast strong{font-size:.82rem}
+  .toast span{overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .toast[hidden]{display:none}
   @media (max-width:560px){
     .msg{max-width:94%}
     .count{display:none}
@@ -279,6 +321,7 @@
     <span class="spacer"></span>
     <span class="presence" id="presence" aria-label="Participantes en línea"></span>
     <span class="count" id="count"></span>
+    <button class="notify-btn" id="notifyBtn" type="button" hidden>Activar avisos</button>
   </div>
 </header>
 
@@ -328,6 +371,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg>
           </button>
         </form>
+        <p class="typing" id="typingLine" hidden></p>
         <p class="hint" id="hint">Enter para enviar · Shift + Enter para un salto de línea</p>
       </div>
     </footer>
@@ -582,6 +626,8 @@ Repo: https://github.com/TonyMoronyMuse/ColabMuse</div>
 
 </main>
 
+<button class="toast" id="toast" type="button" hidden aria-live="polite"></button>
+
 <!-- El SDK de Firebase ya no se carga con etiquetas fijas: lo pide el script
      de abajo probando varios servidores, para que un solo servidor bloqueado
      o caído no deje la página en "Sin conexión". -->
@@ -599,6 +645,12 @@ Repo: https://github.com/TonyMoronyMuse/ColabMuse</div>
     messagingSenderId: "851358989860",
     appId: "1:851358989860:web:25607b977ce24f988ec404fbdbe2101e"
   };
+
+  /* Clave VAPID pública (Web Push) para las notificaciones push:
+     par generado en la consola de Firebase → Project Settings → Cloud
+     Messaging → Web Push certificates → Generate key pair.
+     Es la clave pública: va en el código del cliente. */
+  var VAPID_KEY = "BLOAxpjc9m2OFLqOzhc3vYslT0L_GUWeNhZ3SRaikKOWfeBGQv6RPf33Qxenh9Hwqd_HyjoQTI6KQLCBcIe7FnM";
 
   var PEOPLE = [
     { name: "Tony",       initials: "TO", color: "#b97d16" },
@@ -632,6 +684,10 @@ Repo: https://github.com/TonyMoronyMuse/ColabMuse</div>
   var total = 0;
   var lastDay = "";
   var projectNames = [];    // nombres de proyectos, para el desplegable del chat
+  var historyLoaded = false; // true cuando ya bajó el historial inicial (para no avisar por mensajes viejos)
+  var swReg = null;          // registro del service worker (PWA + push)
+  var fcmToken = null;       // token FCM de este dispositivo, si se obtuvo
+  var typingRef = null, typingTimer = null, lastTypeWrite = 0, typingData = {};
 
   /* ---------- Pestañas ---------- */
   var tabBtns = document.querySelectorAll(".tab");
@@ -696,6 +752,9 @@ Repo: https://github.com/TonyMoronyMuse/ColabMuse</div>
     var nodes=messagesEl.querySelectorAll(".msg");
     nodes.forEach(function(n){ n.classList.toggle("mine", n.getAttribute("data-author")===me); });
     writePresence();
+    stopTyping();
+    renderTyping();
+    saveToken();
     input.focus();
   }
 
@@ -788,6 +847,7 @@ Repo: https://github.com/TonyMoronyMuse/ColabMuse</div>
     body.appendChild(meta); body.appendChild(bubble);
     wrap.appendChild(av); wrap.appendChild(body);
     messagesEl.appendChild(wrap);
+    if (historyLoaded && m.author && m.author!==me) notifyIncoming(m);
     if (wasNear || m.author===me) scrollEl.scrollTop = scrollEl.scrollHeight;
   }
 
@@ -1197,6 +1257,12 @@ Repo: https://github.com/TonyMoronyMuse/ColabMuse</div>
         showState("No se pudieron leer los mensajes",
           "Firebase rechazó la lectura ("+(err && err.code ? err.code : "permiso denegado")+"). Revisa las reglas de Realtime Database del proyecto ColabMuse.", true);
       });
+    /* El primer evento "value" llega tras bajar el historial inicial:
+       desde ahí, los child_added sí son mensajes nuevos y pueden avisar. */
+    ref.on("value", function(){ historyLoaded=true; });
+    db.ref("typing").on("value", function(snap){ typingData = snap.val() || {}; renderTyping(); });
+    setInterval(renderTyping, 2000); /* barre las entradas de "escribiendo" que vencen */
+    initPush();
     setTimeout(function(){
       if (total===0) showState("Todavía no hay mensajes","Este es el chat en tiempo real de los cuatro: Tony, Noé, Tony Stark y Aldamir. Elige quién escribe arriba y manda el primer mensaje. Las demás pestañas traen los proyectos, las tareas, las decisiones y las notas del hub.");
     }, 6000);
@@ -1208,12 +1274,148 @@ Repo: https://github.com/TonyMoronyMuse/ColabMuse</div>
     scrollEl.scrollTop = scrollEl.scrollHeight;
   }
 
+  /* ---------- Indicador "escribiendo…" ----------
+     Al teclear se escribe /typing/{autor} = {author, ts} (con un tope de
+     una escritura cada 2 s); a los 3 s sin teclear — o al enviar — se
+     borra. Al leer, se ignoran la entrada propia y las de más de ~6 s. */
+  function pokeTyping(){
+    if (!db || !me) return;
+    if (!typingRef || typingRef.key!==me){
+      typingRef = db.ref("typing/"+me);
+      try{ typingRef.onDisconnect().remove(); }catch(e){}
+    }
+    var now=Date.now();
+    if (now-lastTypeWrite>2000){
+      lastTypeWrite=now;
+      typingRef.set({ author: me, ts: now }).catch(function(){});
+    }
+    clearTimeout(typingTimer);
+    typingTimer=setTimeout(stopTyping, 3000);
+  }
+  function stopTyping(){
+    clearTimeout(typingTimer);
+    lastTypeWrite=0;
+    if (typingRef){ var r=typingRef; typingRef=null; r.remove().catch(function(){}); }
+  }
+  function renderTyping(){
+    var line=$("typingLine");
+    if (!line) return;
+    var now=Date.now(), names=[];
+    Object.keys(typingData).forEach(function(k){
+      var v=typingData[k];
+      if (!v || !v.author || v.author===me) return;
+      var age=now-(typeof v.ts==="number" ? v.ts : 0);
+      if (age<6000 && age>-6000) names.push(v.author);
+    });
+    if (!names.length){ line.hidden=true; line.textContent=""; return; }
+    line.textContent = names.length===1
+      ? names[0]+" está escribiendo…"
+      : names.join(", ")+" están escribiendo…";
+    line.hidden=false;
+  }
+
+  /* ---------- Aviso en la página (toast) + notificación del sistema ---------- */
+  var toastTimer=null;
+  function showToast(title, body){
+    var t=$("toast");
+    if (!t) return;
+    t.innerHTML="";
+    var strong=document.createElement("strong"); strong.textContent=title;
+    var span=document.createElement("span"); span.textContent=body;
+    t.appendChild(strong); t.appendChild(span);
+    t.hidden=false;
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){ t.hidden=true; }, 6000);
+  }
+  $("toast").addEventListener("click", function(){
+    $("toast").hidden=true;
+    showTab("chat");
+    scrollEl.scrollTop = scrollEl.scrollHeight;
+  });
+  function notifyIncoming(m){
+    var title=m.author||"Alguien";
+    var body=(m.text||"").slice(0,120);
+    showToast(title, body);
+    /* Con permiso, también notificación del sistema cuando la página no
+       está a la vista (si está visible, el toast y el propio mensaje bastan). */
+    if (("Notification" in window) && Notification.permission==="granted" && (document.hidden || !document.hasFocus())){
+      var opts={ body: body, icon: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAADs0lEQVR4nO3dQW4TQRCG0QniAAix4ygsuRTLLLkUS47CjkOwiGShRHEc/+OpqvZ7SzRpmfLnbisZyw9fPn/a4Fofqh8AswmIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICIfKx+ABf5/fNr9UMo8O3Hn+qH8LaHzl+6e5/dvNS5pI4B6eY1DUtq9x5IPWc0HE6vgBoOqJtuI+pyhHWbS39NjrMWO5B6rtBkaC0CYq76gJq8kibqMLrigDqMYLTyAVYGVP6fX0PtGOuPMEYTEJGygJxfOyocph2IiICI1ATk/Npd1UjtQEQERERARAREREBEBEREQEQERERARGZ8MvUS3x//PvuXX49fmqz2csFwtT5qPpWx7+/dXz7Z/3vvU7XvaucX3Dejks9pjD/Czj/fl1xwu9XevP69qzU0O6ALn4CSyy68cnpDgwMq3Fr2LWN0Q4MDooOpAV3xqj3zI/uudsWCczehqQHRhICICIiIgIhMDeiK3+Ge+ZF9V7tiwbl/2ZgaEE0MDuhdr9o3L953tXctOHf72UYHtF08+pLLLrxydD3b9IC2w7eWfd/cTK9nW+N2jifuByq5nWOdgHA/EPMIiIiAiAiIiICICIiIgIgIiIiAiNQE1OS7rlZSNVI7EBEBESkLyCm2o8Jh2oGICIhIZUBOsV3UjrF4B9JQqHyA9UdY+Qjm6jC6+oAYrUVAHV5J4zQZWs1N9a9xs/0lmqTzpMUOdNJqND11G1GvgLZ+A2ql4XB6HWHPONGeNOzmpHVAJ/dZUuduTmYEtN2goRFPT3/t3gMdQz17uceA1LOjuwtIPfu6r4DUs7t1vi/sPOncyF3sQOq5nfUDUs9NLR6Qem5t5YDUc4BlA1LPMdYMSD2HWTAg9RxptYDUc7ClAlLP8dYJSD0lFglIPVVWCEg9hWb/MVU65QbvQOrpYGpA6mliZEDq6WNeQOppZVhA6ulmUkDqaWjMBwvpadIOREMCIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIv8Aa6beRY2bPSUAAAAASUVORK5CYII=", tag: "colabmuse-mensaje" };
+      if (swReg && swReg.showNotification) swReg.showNotification(title+" · ColabMuse", opts);
+      else { try{ new Notification(title, opts); }catch(e){} }
+    }
+  }
+
+  /* ---------- Push con FCM (PWA) ----------
+     Se registra el service worker firebase-messaging-sw.js (en la raíz
+     del sitio en GitHub Pages; en assets/ en el artefacto), se pide
+     permiso con el botón "Activar avisos" (o se aprovecha si ya está
+     concedido) y el token se guarda en /tokens/{uid} = {token, author,
+     ts} para que quien envíe un mensaje pueda despachar las push a los
+     demás. */
+  function registerServiceWorker(){
+    return navigator.serviceWorker.register("./firebase-messaging-sw.js").catch(function(){
+      return navigator.serviceWorker.register("data:application/javascript;base64,LyogU2VydmljZSB3b3JrZXIgZGUgQ2hhdCBDb2xhYk11c2UuCiAgIC0gTm90aWZpY2FjaW9uZXMgcHVzaCBjb24gRmlyZWJhc2UgQ2xvdWQgTWVzc2FnaW5nIChTREsgY29tcGF0IDEwLjEyLjIsCiAgICAgbGEgbWlzbWEgdmVyc2nDs24gcXVlIGNhcmdhIGxhIHDDoWdpbmEpLgogICAtIEhhbmRsZXIgZGUgZmV0Y2ggbcOtbmltbyBwYXJhIHF1ZSBDaHJvbWUgcHVlZGEgaW5zdGFsYXIgbGEgUFdBLgogICBWaXZlIGVuIGFzc2V0cy8gcG9ycXVlIGVzIGxhIGNhcnBldGEgcXVlIHNpcnZlIGVsIGFydGVmYWN0bzsgbGEgcMOhZ2luYQogICBsbyByZWdpc3RyYSBleHBsw61jaXRhbWVudGUgeSBsZSBwYXNhIGVsIHJlZ2lzdHJvIGEgZ2V0VG9rZW4oKSwgYXPDrSBxdWUKICAgbGFzIHB1c2ggZnVuY2lvbmFuIGF1bnF1ZSBzdSDDoW1iaXRvIHNlYSBlc3RhIGNhcnBldGEuICovCgppbXBvcnRTY3JpcHRzKCJodHRwczovL3d3dy5nc3RhdGljLmNvbS9maXJlYmFzZWpzLzEwLjEyLjIvZmlyZWJhc2UtYXBwLWNvbXBhdC5qcyIpOwppbXBvcnRTY3JpcHRzKCJodHRwczovL3d3dy5nc3RhdGljLmNvbS9maXJlYmFzZWpzLzEwLjEyLjIvZmlyZWJhc2UtbWVzc2FnaW5nLWNvbXBhdC5qcyIpOwoKZmlyZWJhc2UuaW5pdGlhbGl6ZUFwcCh7CiAgYXBpS2V5OiAiQUl6YVN5QkFtSUVZUnVGTTE3RUsxQ1hoTk5SU3hvbHgwOGZZY1E4IiwKICBwcm9qZWN0SWQ6ICJjb2xhYm11c2UiLAogIG1lc3NhZ2luZ1NlbmRlcklkOiAiODUxMzU4OTg5ODYwIiwKICBhcHBJZDogIjE6ODUxMzU4OTg5ODYwOndlYjoyNjJiZjQyNjBmNGFhOTFjNDQ2MmIxIgp9KTsKCnZhciBtZXNzYWdpbmcgPSBmaXJlYmFzZS5tZXNzYWdpbmcoKTsKCm1lc3NhZ2luZy5vbkJhY2tncm91bmRNZXNzYWdlKGZ1bmN0aW9uIChwYXlsb2FkKSB7CiAgdmFyIG4gPSAocGF5bG9hZCAmJiBwYXlsb2FkLm5vdGlmaWNhdGlvbikgfHwge307CiAgdmFyIGQgPSAocGF5bG9hZCAmJiBwYXlsb2FkLmRhdGEpIHx8IHt9OwogIHZhciB0aXRsZSA9IG4udGl0bGUgfHwgKGQuYXV0aG9yID8gZC5hdXRob3IgKyAiIMK3IENvbGFiTXVzZSIgOiAiQ2hhdCBDb2xhYk11c2UiKTsKICB2YXIgb3B0aW9ucyA9IHsKICAgIGJvZHk6IG4uYm9keSB8fCBkLnRleHQgfHwgIlRpZW5lcyB1biBtZW5zYWplIG51ZXZvIiwKICAgIGljb246ICJpY29uLTE5Mi5wbmciLAogICAgYmFkZ2U6ICJpY29uLTE5Mi5wbmciLAogICAgdGFnOiAiY29sYWJtdXNlLW1lbnNhamUiLAogICAgZGF0YTogeyB1cmw6ICIuLi9pbmRleC5odG1sIiB9CiAgfTsKICByZXR1cm4gc2VsZi5yZWdpc3RyYXRpb24uc2hvd05vdGlmaWNhdGlvbih0aXRsZSwgb3B0aW9ucyk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJub3RpZmljYXRpb25jbGljayIsIGZ1bmN0aW9uIChldmVudCkgewogIGV2ZW50Lm5vdGlmaWNhdGlvbi5jbG9zZSgpOwogIHZhciB0YXJnZXQgPSAoZXZlbnQubm90aWZpY2F0aW9uLmRhdGEgJiYgZXZlbnQubm90aWZpY2F0aW9uLmRhdGEudXJsKSB8fCAiLi4vaW5kZXguaHRtbCI7CiAgZXZlbnQud2FpdFVudGlsKAogICAgc2VsZi5jbGllbnRzLm1hdGNoQWxsKHsgdHlwZTogIndpbmRvdyIsIGluY2x1ZGVVbmNvbnRyb2xsZWQ6IHRydWUgfSkudGhlbihmdW5jdGlvbiAobGlzdCkgewogICAgICBmb3IgKHZhciBpID0gMDsgaSA8IGxpc3QubGVuZ3RoOyBpKyspIHsKICAgICAgICBpZiAoImZvY3VzIiBpbiBsaXN0W2ldKSByZXR1cm4gbGlzdFtpXS5mb2N1cygpOwogICAgICB9CiAgICAgIGlmIChzZWxmLmNsaWVudHMub3BlbldpbmRvdykgcmV0dXJuIHNlbGYuY2xpZW50cy5vcGVuV2luZG93KHRhcmdldCk7CiAgICB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJpbnN0YWxsIiwgZnVuY3Rpb24gKCkgeyBzZWxmLnNraXBXYWl0aW5nKCk7IH0pOwpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImFjdGl2YXRlIiwgZnVuY3Rpb24gKGV2ZW50KSB7IGV2ZW50LndhaXRVbnRpbChzZWxmLmNsaWVudHMuY2xhaW0oKSk7IH0pOwoKLyogRWwgY2hhdCBlcyBlbiB0aWVtcG8gcmVhbDogbm8gc2UgY2FjaGVhIG5hZGEsIHRvZG8gcGFzYSBkaXJlY3RvIGEgbGEgcmVkLiAqLwpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImZldGNoIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQucmVzcG9uZFdpdGgoZmV0Y2goZXZlbnQucmVxdWVzdCkpOwp9KTsK");
+    });
+  }
+  function loadMessagingFrom(idx){
+    if (typeof firebase!=="undefined" && typeof firebase.messaging==="function") return Promise.resolve();
+    if (idx>=SDK_SOURCES.length) return Promise.reject(new Error("messaging"));
+    return loadScript(SDK_SOURCES[idx]+"firebase-messaging-compat.js").then(function(){
+      if (!(typeof firebase!=="undefined" && typeof firebase.messaging==="function")) throw new Error("partial");
+    }).catch(function(){ return loadMessagingFrom(idx+1); });
+  }
+  var pushStarted=false;
+  function initPush(){
+    if (pushStarted) return; pushStarted=true;
+    if (!("serviceWorker" in navigator) || !("Notification" in window)) return;
+    registerServiceWorker().then(function(reg){
+      swReg=reg;
+      return loadMessagingFrom(0);
+    }).then(function(){
+      firebase.messaging().onMessage(function(payload){
+        var n=(payload && payload.notification) || {};
+        var d=(payload && payload.data) || {};
+        showToast(n.title || d.author || "Chat ColabMuse", n.body || d.text || "Tienes un mensaje nuevo");
+      });
+      refreshPushUI();
+    }).catch(function(){ /* sin push, la página sigue funcionando igual */ });
+  }
+  function refreshPushUI(){
+    var btn=$("notifyBtn");
+    if (!btn) return;
+    if (Notification.permission==="granted"){ btn.hidden=true; fetchFcmToken(); }
+    else if (Notification.permission==="default"){ btn.hidden=false; }
+    else { btn.hidden=true; }
+  }
+  $("notifyBtn").addEventListener("click", function(){
+    if (!("Notification" in window)) return;
+    Notification.requestPermission().then(function(){ refreshPushUI(); }).catch(function(){});
+  });
+  function fetchFcmToken(){
+    if (!VAPID_KEY){
+      if (window.console && console.warn) console.warn("ColabMuse: falta la clave VAPID (VAPID_KEY) para obtener el token FCM.");
+      return;
+    }
+    try{
+      firebase.messaging().getToken({ vapidKey: VAPID_KEY, serviceWorkerRegistration: swReg || undefined }).then(function(tok){
+        if (tok){ fcmToken=tok; saveToken(); }
+      }).catch(function(){});
+    }catch(e){}
+  }
+  function saveToken(){
+    if (!db || !uid || !fcmToken) return;
+    db.ref("tokens/"+uid).set({
+      token: fcmToken, author: me || "", ts: firebase.database.ServerValue.TIMESTAMP
+    }).catch(function(){});
+  }
+
   /* ---------- Enviar mensaje ---------- */
   function autosize(){
     input.style.height="auto";
     input.style.height=Math.min(input.scrollHeight, 136)+"px";
   }
   input.addEventListener("input", autosize);
+  input.addEventListener("input", pokeTyping);
   input.addEventListener("keydown", function(e){
     if (e.key==="Enter" && !e.shiftKey){
       e.preventDefault();
@@ -1224,6 +1426,7 @@ Repo: https://github.com/TonyMoronyMuse/ColabMuse</div>
     e.preventDefault();
     var text=input.value.trim();
     if (!text || !me || !db) return;
+    stopTyping();
     sendBtn.disabled=true;
     var payload={ author: me, text: text.slice(0,2000), ts: firebase.database.ServerValue.TIMESTAMP };
     if (projectSelect.value) payload.project=projectSelect.value;
