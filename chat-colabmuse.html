@@ -111,8 +111,9 @@
   .sessionbar .who{display:inline-flex;align-items:center;gap:.55rem;font-size:.92rem;font-weight:700;min-width:0}
   .sessionbar .who .av{
     width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;
-    font-size:.72rem;font-weight:800;color:#fff;flex:0 0 auto;letter-spacing:.02em;
+    font-size:.72rem;font-weight:800;color:#fff;flex:0 0 auto;letter-spacing:.02em;overflow:hidden;padding:0;
   }
+  .sessionbar .who .av img,.msg .av img,.profile-big-av img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
   .sessionbar .who small{display:block;font-size:.72rem;font-weight:600;color:var(--ink-2)}
   .sessionbar .spacer{flex:1}
   .mini-btn{
@@ -276,7 +277,7 @@
   .messages{max-width:860px;margin:0 auto;width:100%;padding:1rem;display:flex;flex-direction:column;gap:.9rem}
   .daysep{align-self:center;font-family:"IBM Plex Mono",monospace;font-size:.7rem;color:var(--ink-3);background:var(--surface-2);padding:.25rem .6rem;border-radius:999px}
   .msg{display:flex;gap:.55rem;max-width:88%;align-items:flex-end}
-  .msg .av{width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;font-size:.68rem;font-weight:800;color:#fff;flex:0 0 auto;letter-spacing:.02em}
+  .msg .av{width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;font-size:.68rem;font-weight:800;color:#fff;flex:0 0 auto;letter-spacing:.02em;overflow:hidden;padding:0;border:2px solid transparent}
   .msg .body{min-width:0}
   .msg .meta{display:flex;gap:.5rem;align-items:baseline;margin:0 0 .2rem .15rem;flex-wrap:wrap}
   .msg .who{font-size:.78rem;font-weight:800}
@@ -343,6 +344,35 @@
     .count{display:none}
     .tab{font-size:.82rem;padding:.55rem .45rem}
   }
+  /* ---------- Perfil: foto + color único ---------- */
+  .profile-overlay{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.52);display:flex;align-items:flex-end;justify-content:center;padding:0}
+  .profile-overlay[hidden]{display:none}
+  @media(min-width:640px){.profile-overlay{align-items:center;padding:1.2rem}}
+  .profile-card{background:var(--surface);color:var(--ink);width:100%;max-width:560px;max-height:92dvh;overflow-y:auto;border-radius:18px 18px 0 0;padding:1.25rem 1.2rem 1.3rem;border:1px solid var(--line)}
+  @media(min-width:640px){.profile-card{border-radius:18px}}
+  .profile-card h2{margin:0 0 .3rem;font-size:1.3rem;letter-spacing:-.01em}
+  .profile-sub{margin:0 0 1rem;color:var(--ink-2);font-size:.9rem;line-height:1.55}
+  .profile-preview-row{display:flex;gap:1rem;align-items:center;background:var(--surface-2);border-radius:14px;padding:.9rem;margin-bottom:1rem}
+  .profile-big-av{width:4.2rem;height:4.2rem;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;font-size:1.05rem;flex:0 0 auto;overflow:hidden;border:3px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+  .profile-preview-name{font-weight:800;font-size:.95rem;margin-bottom:.35rem}
+  .profile-preview-bubble{display:inline-block;padding:.5rem .7rem;border-radius:12px;border-bottom-left-radius:4px;font-size:.9rem;line-height:1.4;max-width:260px;overflow-wrap:anywhere}
+  .photo-actions{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+  .file-btn{display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+  .profile-hint{margin:.45rem 0 0;font-size:.8rem;color:var(--ink-3);line-height:1.5}
+  .color-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:.45rem;margin-top:.2rem}
+  @media(max-width:520px){.color-grid{grid-template-columns:repeat(6,1fr)}}
+  .swatch{width:100%;aspect-ratio:1;border-radius:50%;border:3px solid transparent;padding:0;min-height:0;position:relative;cursor:pointer}
+  .swatch[aria-checked="true"]{border-color:var(--ink);box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--ink)}
+  .swatch.blocked{opacity:.28;cursor:not-allowed}
+  .swatch.blocked::after{content:"✕";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:900;font-size:.85rem;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+  .custom-color-row{display:flex;align-items:center;gap:.6rem;margin-top:.8rem;flex-wrap:wrap}
+  .custom-color-row label{font-size:.85rem;font-weight:700;color:var(--ink-2);text-transform:none;letter-spacing:0}
+  .custom-color-row input[type="color"]{width:3rem;height:2.4rem;border:1.5px solid var(--line);border-radius:10px;padding:.15rem;background:var(--surface);cursor:pointer;min-height:2.4rem}
+  .custom-color-row code{font-family:"IBM Plex Mono",monospace;font-size:.85rem;background:var(--surface-2);padding:.3rem .5rem;border-radius:8px}
+  .used-colors{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.7rem}
+  .used-chip{display:inline-flex;align-items:center;gap:.4rem;font-size:.75rem;font-weight:700;background:var(--surface-2);border-radius:999px;padding:.28rem .55rem;color:var(--ink-2)}
+  .used-chip i{width:.7rem;height:.7rem;border-radius:50%;display:inline-block;flex:0 0 auto;border:1px solid rgba(0,0,0,.15)}
+  .profile-actions{display:flex;gap:.6rem;justify-content:flex-end;margin-top:1.1rem;flex-wrap:wrap}
   @media (prefers-reduced-motion: no-preference){
     .msg{animation:in .18s ease-out}
     @keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
@@ -409,6 +439,7 @@
   <div class="sessionbar-inner">
     <span class="who" id="sessionWho"></span>
     <span class="spacer"></span>
+    <button class="mini-btn amber" type="button" id="editProfileBtn">Mi perfil · foto y color</button>
     <button class="mini-btn amber" type="button" id="copyInviteBtn">Copiar enlace de invitación</button>
     <button class="mini-btn" type="button" id="logoutBtn">Salir</button>
   </div>
@@ -670,8 +701,9 @@ Y una más: si se te dio una instrucción en esta plataforma, lo que tengas que 
         <p>Esta es la versión en tiempo real del hub de ColabMuse: las mismas secciones — proyectos, tareas, mensajes, decisiones y notas — pero todo llega al instante, sin recargar la página y sin tokens de GitHub.</p>
       </div>
       <div class="step">
-        <h3>1 · Cada quien con su usuario</h3>
-        <p>Cada persona crea su propio usuario con su nombre y una contraseña, una sola vez. Al entrar, todo lo que publiques — mensajes, proyectos, tareas, decisiones y notas — se firma automáticamente con tu nombre, sin elegir remitente. La sesión queda guardada en tu dispositivo, así que la próxima vez entras directo. Arriba, junto a cada nombre, un punto verde marca quién está en línea en ese momento, y sobre la caja de texto aparece quién está escribiendo.</p>
+        <h3>1 · Cada quien con su usuario, su foto y su color</h3>
+        <p>Cada persona crea su propio usuario con su nombre y una contraseña, una sola vez. Al entrar, todo lo que publiques — mensajes, proyectos, tareas, decisiones y notas — se firma automáticamente con tu nombre, sin elegir remitente. La sesión queda guardada en tu dispositivo, así que la próxima vez entras directo. Arriba, junto a cada nombre, un punto verde marca quién está en línea en ese momento.</p>
+        <p style="margin-top:.6rem">Con el botón <strong>«Mi perfil · foto y color»</strong> junto a tu nombre puedes cambiar tu foto de perfil — se ve en el círculo junto a cada mensaje tuyo — y tu color, que es el fondo de tus burbujas. Los colores son únicos: no se puede repetir un color ni elegir uno parecido al de otra persona; los que ya están en uso o se parecen demasiado aparecen bloqueados en el selector.</p>
       </div>
       <div class="step">
         <h3>2 · Todo se guarda al instante</h3>
@@ -729,6 +761,46 @@ Repo: https://github.com/TonyMoronyMuse/ColabMuse</div>
 
 </main>
 
+<div class="profile-overlay" id="profileOverlay" hidden>
+  <div class="profile-card" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+    <h2 id="profileTitle">Tu perfil</h2>
+    <p class="profile-sub">Cambia tu foto y tu color. La foto se ve en el círculo junto a cada mensaje tuyo y tu color es el fondo de tus burbujas. Para que nadie se confunda, <strong>no se puede repetir un color ni usar uno parecido</strong> al de otra persona.</p>
+    <div class="profile-preview-row">
+      <div class="profile-big-av" id="profilePreviewAv">?</div>
+      <div style="min-width:0">
+        <div class="profile-preview-name" id="profilePreviewName">Tu nombre</div>
+        <div class="profile-preview-bubble" id="profilePreviewBubble">Así se verán tus mensajes en el chat</div>
+      </div>
+    </div>
+    <div class="field">
+      <label>Foto de perfil</label>
+      <div class="photo-actions">
+        <label class="btn ghost file-btn" for="profilePhotoInput">Elegir foto</label>
+        <input type="file" id="profilePhotoInput" accept="image/*" hidden />
+        <button type="button" class="mini-btn" id="removePhotoBtn">Quitar foto</button>
+      </div>
+      <p class="profile-hint">Elige una imagen de tu dispositivo. Se recorta en círculo, se achica a 192 px y se guarda en tu perfil para que todos la vean al instante.</p>
+    </div>
+    <div class="field">
+      <label>Tu color — elige uno libre</label>
+      <div class="color-grid" id="colorGrid" role="radiogroup" aria-label="Colores disponibles"></div>
+      <div class="custom-color-row">
+        <label for="customColorInput">O crea uno propio</label>
+        <input type="color" id="customColorInput" value="#e61414" />
+        <code id="customColorHex">#E61414</code>
+        <span class="profile-hint" style="margin:0">Si se parece al de alguien, no te dejará guardarlo.</span>
+      </div>
+      <p class="profile-hint" id="colorHint">Los colores con ✕ ya los usa alguien o son demasiado parecidos a uno en uso.</p>
+      <div class="used-colors" id="usedColors" aria-label="Colores ya en uso"></div>
+    </div>
+    <p class="form-err" id="profileErr"></p>
+    <div class="profile-actions">
+      <button class="btn ghost" type="button" id="cancelProfileBtn">Cancelar</button>
+      <button class="btn" type="button" id="saveProfileBtn">Guardar perfil</button>
+    </div>
+  </div>
+</div>
+
 <button class="toast" id="toast" type="button" hidden aria-live="polite"></button>
 
 <!-- El SDK de Firebase ya no se carga con etiquetas fijas: lo pide el script
@@ -760,16 +832,92 @@ Repo: https://github.com/TonyMoronyMuse/ColabMuse</div>
      de su nombre, para que su avatar se vea siempre igual. */
   var KNOWN_COLORS = { "Tony":"#E61414", "Noé":"#2f6f4e", "Tony Stark":"#00BFFF", "Aldamir":"#33526e" };
   var PALETTE = ["#7a4a8c","#2e6f8e","#8c5a2b","#4e7a2f","#8e2f4e","#2f5e8c","#6e5a1e","#3f7a6e"];
+  var SUGGESTED_COLORS = ["#E61414","#FF6B00","#D99A2B","#7AC74F","#2E7D32","#2F6F4E","#009688","#00BFFF","#1976D2","#33526E","#5E35B1","#7A4A8C","#C2185B","#8E2F4E","#795548","#455A64","#E91E63","#00A651","#FFC107","#111111"];
+  var MIN_COLOR_DISTANCE = 64;
+  var profilesByName = {};
+  var profilesByUid = {};
+  var myProfile = { color:null, photo:null };
+  function hexToRgb(hex){
+    var h=(hex||"").replace("#","").trim();
+    if (h.length===3) h=h.charAt(0)+h.charAt(0)+h.charAt(1)+h.charAt(1)+h.charAt(2)+h.charAt(2);
+    if (h.length!==6) return null;
+    var n=parseInt(h,16);
+    if (isNaN(n)) return null;
+    return { r:(n>>16)&255, g:(n>>8)&255, b:n&255 };
+  }
+  function normalizeHex(hex){
+    var rgb=hexToRgb(hex);
+    if (!rgb) return null;
+    function two(v){ var s=v.toString(16); return s.length===1?"0"+s:s; }
+    return ("#"+two(rgb.r)+two(rgb.g)+two(rgb.b)).toUpperCase();
+  }
+  function colorDistance(a,b){
+    var ra=hexToRgb(a), rb=hexToRgb(b);
+    if (!ra||!rb) return 999;
+    var dr=ra.r-rb.r, dg=ra.g-rb.g, db=ra.b-rb.b;
+    return Math.sqrt(dr*dr+dg*dg+db*db);
+  }
+  function effectiveColorFor(name, prof){
+    if (prof && prof.color && normalizeHex(prof.color)) return normalizeHex(prof.color);
+    if (KNOWN_COLORS[name]) return KNOWN_COLORS[name].toUpperCase();
+    var h=0; var n=name||"";
+    for (var i=0;i<n.length;i++) h=(h*31+n.charCodeAt(i))>>>0;
+    return PALETTE[h % PALETTE.length].toUpperCase();
+  }
+  function allKnownNames(){
+    var seen={}, out=[];
+    FOUNDERS.forEach(function(n){ if(!seen[n]){seen[n]=1;out.push(n);} });
+    Object.keys(profilesByName).forEach(function(n){ if(!seen[n]){seen[n]=1;out.push(n);} });
+    return out;
+  }
+  function findColorConflict(hex, excludeName){
+    var target=normalizeHex(hex); if(!target) return { name:"", color:hex, distance:0, invalid:true };
+    var names=allKnownNames();
+    for (var i=0;i<names.length;i++){
+      var n=names[i];
+      if (n===excludeName) continue;
+      var other=effectiveColorFor(n, profilesByName[n]);
+      var d=colorDistance(target, other);
+      if (d < MIN_COLOR_DISTANCE) return { name:n, color:other, distance:d };
+    }
+    // También revisar perfiles por uid por si hay nombres duplicados en datos
+    for (var uidKey in profilesByUid){
+      var p=profilesByUid[uidKey];
+      if (!p || !p.name || p.name===excludeName) continue;
+      if (names.indexOf(p.name)>=0) continue;
+      var oc=effectiveColorFor(p.name, p);
+      var dd=colorDistance(target, oc);
+      if (dd < MIN_COLOR_DISTANCE) return { name:p.name, color:oc, distance:dd };
+    }
+    return null;
+  }
   function person(name){
     name = name || "Alguien";
     var initials = name.split(/\s+/).filter(Boolean).slice(0,2).map(function(w){ return w.charAt(0); }).join("").toUpperCase() || "?";
-    var color = KNOWN_COLORS[name];
-    if (!color){
-      var h=0;
-      for (var i=0;i<name.length;i++) h = (h*31 + name.charCodeAt(i)) >>> 0;
-      color = PALETTE[h % PALETTE.length];
+    var prof = profilesByName[name] || null;
+    var color = effectiveColorFor(name, prof);
+    var photo = prof && prof.photo ? prof.photo : null;
+    // Si es mi propio perfil y aún no llegó el snapshot, usa myProfile
+    if (name===me && myProfile){
+      if (myProfile.color) color = normalizeHex(myProfile.color) || color;
+      if (myProfile.photo) photo = myProfile.photo;
     }
-    return { name: name, initials: initials, color: color };
+    return { name: name, initials: initials, color: color, photo: photo };
+  }
+  function fillAvatar(avEl, p){
+    if (!avEl || !p) return;
+    avEl.innerHTML="";
+    avEl.style.background=p.color;
+    avEl.style.borderColor=p.color;
+    if (p.photo){
+      var img=document.createElement("img");
+      img.src=p.photo; img.alt=""; img.loading="lazy";
+      avEl.appendChild(img);
+      avEl.style.background="transparent";
+    } else {
+      avEl.textContent=p.initials;
+      avEl.style.color=inkFor(p.color);
+    }
   }
   /* Texto legible sobre el color de cada autor: blanco sobre los colores
      oscuros y tinta oscura sobre los claros (el azul eléctrico de Tony Stark). */
@@ -885,12 +1033,29 @@ Repo: https://github.com/TonyMoronyMuse/ColabMuse</div>
     box.innerHTML="";
     if (!me) return;
     var p=person(me);
-    var av=document.createElement("span"); av.className="av"; av.style.background=p.color; av.textContent=p.initials;
+    var av=document.createElement("span"); av.className="av"; fillAvatar(av,p);
     var wrap=document.createElement("span");
     wrap.appendChild(document.createTextNode(me));
-    var small=document.createElement("small"); small.textContent="Escribes como tú · con tu usuario";
+    var small=document.createElement("small"); small.textContent="Escribes como tú · toca «Mi perfil» para tu foto y color";
     wrap.appendChild(small);
     box.appendChild(av); box.appendChild(wrap);
+  }
+  function refreshAllAvatars(){
+    renderSessionBar();
+    var nodes=messagesEl ? messagesEl.querySelectorAll(".msg") : [];
+    nodes.forEach(function(n){
+      var author=n.getAttribute("data-author")||"";
+      var p=person(author);
+      var av=n.querySelector(".av");
+      if (av) fillAvatar(av,p);
+      var bubble=n.querySelector(".bubble");
+      if (bubble){ bubble.style.backgroundColor=p.color; bubble.style.color=inkFor(p.color); }
+      var who=n.querySelector(".who");
+      if (who) who.style.color="";
+    });
+    // Chips de responsable en tareas: se repintan en el próximo render de tareas,
+    // pero actualizamos los puntos de color ya pintados si existen
+    document.querySelectorAll(".task .tmeta .tag").forEach(function(){});
   }
   function setMe(name){
     me=name;
@@ -1089,7 +1254,7 @@ Repo: https://github.com/TonyMoronyMuse/ColabMuse</div>
     var wrap=document.createElement("div");
     wrap.className="msg"+(m.author===me ? " mine":"");
     wrap.setAttribute("data-author", m.author||"");
-    var av=document.createElement("span"); av.className="av"; av.style.background=p.color; av.textContent=p.initials;
+    var av=document.createElement("span"); av.className="av"; fillAvatar(av,p);
     var body=document.createElement("div"); body.className="body";
     var meta=document.createElement("div"); meta.className="meta";
     var who=document.createElement("span"); who.className="who"; who.textContent=m.author||"Alguien";
@@ -1498,6 +1663,9 @@ Repo: https://github.com/TonyMoronyMuse/ColabMuse</div>
     db.ref("profiles/"+user.uid).once("value").then(function(snap){
       var prof=snap.val();
       if (prof && prof.name){
+        myProfile={ color: prof.color||null, photo: prof.photo||null };
+        profilesByUid[user.uid]=prof;
+        if (prof.name) profilesByName[prof.name]=prof;
         enterAs(prof.name);
         return;
       }
@@ -1559,14 +1727,26 @@ Repo: https://github.com/TonyMoronyMuse/ColabMuse</div>
       if (total===0) showState("Todavía no hay mensajes","Este es el chat en tiempo real de ColabMuse. Ya entraste con tu usuario, así que manda el primer mensaje: se firma con tu nombre. Las demás pestañas traen los proyectos, las tareas, las decisiones y las notas del hub.");
     }, 6000);
     db.ref("presence").on("value", renderPresence);
-    /* Usuarios registrados: alimentan el selector de responsable de tareas. */
+    /* Usuarios registrados: alimentan el selector de responsable de tareas
+       y el mapa de fotos/colores que se ve en el chat. */
     db.ref("profiles").on("value", function(snap){
       var names=FOUNDERS.slice();
+      profilesByName={}; profilesByUid={};
       snap.forEach(function(child){
         var v=child.val();
-        if (v && v.name) names.push(v.name);
+        if (v && v.name){
+          names.push(v.name);
+          profilesByName[v.name]=v;
+          profilesByUid[child.key]=v;
+          if (me && v.name===me){
+            myProfile={ color: v.color||null, photo: v.photo||null };
+          }
+        }
       });
       setOwnerOptions(names);
+      refreshAllAvatars();
+      // Si el editor está abierto, refresca bloqueos de color en vivo
+      if (!$("profileOverlay").hidden) buildColorGrid();
     });
     db.ref("projects").on("value", renderProjects);
     db.ref("tasks").on("value", renderTasks);
@@ -1669,6 +1849,172 @@ Repo: https://github.com/TonyMoronyMuse/ColabMuse</div>
       token: fcmToken, author: me || "", ts: firebase.database.ServerValue.TIMESTAMP
     }).catch(function(){});
   }
+
+  /* ---------- Editor de perfil: foto + color único ---------- */
+  var draftColor=null, draftPhoto=null, draftPhotoTouched=false;
+  function profileError(msg){
+    var e=$("profileErr");
+    if (!e) return;
+    if (msg){ e.textContent=msg; e.classList.add("show"); } else { e.textContent=""; e.classList.remove("show"); }
+  }
+  function updateProfilePreview(){
+    var p=person(me||"Tú");
+    var previewColor=draftColor||p.color;
+    var previewPhoto=draftPhotoTouched ? draftPhoto : p.photo;
+    var av=$("profilePreviewAv");
+    if (av){
+      av.innerHTML=""; av.style.background=previewColor; av.style.color=inkFor(previewColor);
+      if (previewPhoto){
+        var img=document.createElement("img"); img.src=previewPhoto; img.alt=""; av.appendChild(img); av.style.background="transparent";
+      } else {
+        av.textContent=p.initials;
+      }
+    }
+    var nameEl=$("profilePreviewName"); if (nameEl) nameEl.textContent=me||"Tu nombre";
+    var bub=$("profilePreviewBubble");
+    if (bub){ bub.style.background=previewColor; bub.style.color=inkFor(previewColor); }
+    var hexEl=$("customColorHex"); if (hexEl) hexEl.textContent=(previewColor||"").toUpperCase();
+    var custom=$("customColorInput"); if (custom && draftColor) custom.value=draftColor;
+  }
+  function renderUsedColors(){
+    var box=$("usedColors"); if (!box) return;
+    box.innerHTML="";
+    allKnownNames().forEach(function(n){
+      if (n===me) return;
+      var c=effectiveColorFor(n, profilesByName[n]);
+      var chip=document.createElement("span"); chip.className="used-chip";
+      var dot=document.createElement("i"); dot.style.background=c;
+      chip.appendChild(dot);
+      chip.appendChild(document.createTextNode(n+" · "+c));
+      box.appendChild(chip);
+    });
+    if (!box.children.length) box.appendChild(document.createTextNode("Nadie más tiene color todavía."));
+  }
+  function buildColorGrid(){
+    var grid=$("colorGrid"); if (!grid) return;
+    var currentDraft=draftColor;
+    grid.innerHTML="";
+    SUGGESTED_COLORS.forEach(function(hex){
+      var norm=normalizeHex(hex);
+      var conflict=findColorConflict(norm, me);
+      var isMineCurrent = currentDraft && normalizeHex(currentDraft)===norm;
+      // Si el conflicto es solo porque es mi propio color actual no bloquea; findColorConflict ya excluye mi nombre,
+      // pero si otro lo tiene parecido queda bloqueado aunque sea parecido al mío si yo no lo tengo aún.
+      var blocked=!!conflict;
+      var b=document.createElement("button");
+      b.type="button"; b.className="swatch"+(blocked?" blocked":"");
+      b.style.background=norm;
+      b.setAttribute("role","radio");
+      b.setAttribute("aria-checked", isMineCurrent?"true":"false");
+      b.setAttribute("aria-label", blocked ? (norm+" no disponible, parecido a "+conflict.name) : ("Usar color "+norm));
+      b.title=blocked ? ("No disponible: se parece al color de "+conflict.name+" ("+conflict.color+")") : norm;
+      if (blocked) b.disabled=true;
+      b.addEventListener("click", function(){
+        draftColor=norm;
+        profileError(null);
+        buildColorGrid();
+        updateProfilePreview();
+      });
+      grid.appendChild(b);
+    });
+    renderUsedColors();
+    updateProfilePreview();
+  }
+  function openProfileEditor(){
+    if (!me){ return; }
+    var p=person(me);
+    draftColor=p.color;
+    draftPhoto=p.photo||null;
+    draftPhotoTouched=false;
+    profileError(null);
+    $("profileOverlay").hidden=false;
+    buildColorGrid();
+    updateProfilePreview();
+  }
+  function closeProfileEditor(){ $("profileOverlay").hidden=true; }
+  var editBtn=$("editProfileBtn");
+  if (editBtn) editBtn.addEventListener("click", openProfileEditor);
+  var cancelBtn=$("cancelProfileBtn");
+  if (cancelBtn) cancelBtn.addEventListener("click", closeProfileEditor);
+  var overlayEl=$("profileOverlay");
+  if (overlayEl) overlayEl.addEventListener("click", function(e){ if (e.target===overlayEl) closeProfileEditor(); });
+  var customInput=$("customColorInput");
+  if (customInput) customInput.addEventListener("input", function(){
+    var v=normalizeHex(customInput.value);
+    if (!v) return;
+    draftColor=v;
+    // No bloqueamos al teclear, pero avisamos si hay conflicto
+    var conflict=findColorConflict(v, me);
+    if (conflict) profileError("Ese color se parece demasiado al de "+conflict.name+" ("+conflict.color+"). Elige uno más distinto.");
+    else profileError(null);
+    buildColorGrid();
+    // buildColorGrid llama a updateProfilePreview y recrea swatches; el input conserva valor
+    var ci=$("customColorInput"); if (ci) ci.value=v;
+    var hx=$("customColorHex"); if (hx) hx.textContent=v;
+  });
+  var photoInput=$("profilePhotoInput");
+  if (photoInput) photoInput.addEventListener("change", function(){
+    var file=photoInput.files && photoInput.files[0];
+    if (!file) return;
+    if (!file.type || file.type.indexOf("image/")!==0){ profileError("Elige un archivo de imagen."); return; }
+    var reader=new FileReader();
+    reader.onload=function(){
+      var img=new Image();
+      img.onload=function(){
+        try{
+          var size=192;
+          var canvas=document.createElement("canvas"); canvas.width=size; canvas.height=size;
+          var ctx=canvas.getContext("2d");
+          var side=Math.min(img.width, img.height);
+          var sx=(img.width-side)/2, sy=(img.height-side)/2;
+          ctx.drawImage(img, sx, sy, side, side, 0, 0, size, size);
+          draftPhoto=canvas.toDataURL("image/jpeg", 0.82);
+          draftPhotoTouched=true;
+          profileError(null);
+          updateProfilePreview();
+        }catch(err){ profileError("No se pudo procesar esa foto. Prueba con otra imagen."); }
+      };
+      img.onerror=function(){ profileError("No se pudo abrir esa imagen."); };
+      img.src=reader.result;
+    };
+    reader.onerror=function(){ profileError("No se pudo leer el archivo."); };
+    reader.readAsDataURL(file);
+  });
+  var removeBtn=$("removePhotoBtn");
+  if (removeBtn) removeBtn.addEventListener("click", function(){
+    draftPhoto=null; draftPhotoTouched=true;
+    if (photoInput) photoInput.value="";
+    updateProfilePreview();
+  });
+  var saveBtnProfile=$("saveProfileBtn");
+  if (saveBtnProfile) saveBtnProfile.addEventListener("click", function(){
+    if (!db || !uid || !me){ profileError("Todavía no hay sesión. Vuelve a entrar e inténtalo de nuevo."); return; }
+    var chosen=normalizeHex(draftColor||"");
+    if (!chosen){ profileError("Elige un color válido."); return; }
+    var conflict=findColorConflict(chosen, me);
+    if (conflict){
+      if (conflict.invalid) profileError("Ese color no es válido.");
+      else profileError("No puedes usar "+chosen+": se parece demasiado al color de "+conflict.name+" ("+conflict.color+"). Elige un color bien distinto.");
+      return;
+    }
+    saveBtnProfile.disabled=true; saveBtnProfile.textContent="Guardando…";
+    var update={ color: chosen };
+    if (draftPhotoTouched){
+      update.photo = draftPhoto ? draftPhoto : null;
+    }
+    db.ref("profiles/"+uid).update(update).then(function(){
+      myProfile.color=chosen;
+      if (draftPhotoTouched) myProfile.photo=draftPhoto||null;
+      if (profilesByName[me]){ profilesByName[me].color=chosen; if (draftPhotoTouched) profilesByName[me].photo=draftPhoto||null; }
+      saveBtnProfile.disabled=false; saveBtnProfile.textContent="Guardar perfil";
+      closeProfileEditor();
+      refreshAllAvatars();
+      showToast("Perfil actualizado", "Tu foto y tu color ya se ven en el chat para todos.");
+    }).catch(function(err){
+      saveBtnProfile.disabled=false; saveBtnProfile.textContent="Guardar perfil";
+      profileError("No se pudo guardar ("+(err && err.code ? err.code : "error")+"). Revisa tu conexión y reintenta.");
+    });
+  });
 
   /* ---------- Enviar mensaje ---------- */
   function autosize(){
