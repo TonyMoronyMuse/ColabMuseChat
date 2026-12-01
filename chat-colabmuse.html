@@ -319,6 +319,7 @@
   .send:disabled{opacity:.45;cursor:not-allowed}
   .send svg{width:1.25rem;height:1.25rem}
   .hint{margin:.45rem 0 0;font-size:.75rem;color:var(--ink-3)}
+  .typing{margin:0 0 .45rem;font-size:.82rem;color:var(--ink-2);font-style:italic}
 
   /* ---------- Avisos: botón, toast ---------- */
   .notify-btn{
@@ -390,7 +391,7 @@
       <p class="auth-err" id="registerErr"></p>
     </form>
 
-    <p class="auth-note">Tu sesión queda guardada en este dispositivo: la próxima vez entras directo, como tú. Al entrar, el chat publica un saludo tuyo para que los demás sepan que llegaste.</p>
+    <p class="auth-note">Tu sesión queda guardada en este dispositivo: la próxima vez entras directo, como tú. Arriba, junto a cada nombre, un punto verde marca quién está en línea.</p>
   </div>
 </section>
 
@@ -446,6 +447,7 @@
             <option value="">Sin proyecto</option>
           </select>
         </div>
+        <p class="typing" id="typing" hidden aria-live="polite"></p>
         <form class="composer" id="form">
           <textarea id="input" rows="1" placeholder="Conectando…" disabled aria-label="Escribe un mensaje"></textarea>
           <button class="send" id="sendBtn" type="submit" disabled aria-label="Enviar mensaje">
@@ -669,7 +671,7 @@ Y una más: si se te dio una instrucción en esta plataforma, lo que tengas que 
       </div>
       <div class="step">
         <h3>1 · Cada quien con su usuario</h3>
-        <p>Cada persona crea su propio usuario con su nombre y una contraseña, una sola vez. Al entrar, todo lo que publiques — mensajes, proyectos, tareas, decisiones y notas — se firma automáticamente con tu nombre, sin elegir remitente. La sesión queda guardada en tu dispositivo, así que la próxima vez entras directo. Y al entrar, el chat publica un saludo tuyo para que los demás se den cuenta de que llegaste.</p>
+        <p>Cada persona crea su propio usuario con su nombre y una contraseña, una sola vez. Al entrar, todo lo que publiques — mensajes, proyectos, tareas, decisiones y notas — se firma automáticamente con tu nombre, sin elegir remitente. La sesión queda guardada en tu dispositivo, así que la próxima vez entras directo. Arriba, junto a cada nombre, un punto verde marca quién está en línea en ese momento, y sobre la caja de texto aparece quién está escribiendo.</p>
       </div>
       <div class="step">
         <h3>2 · Todo se guarda al instante</h3>
@@ -1109,11 +1111,22 @@ Repo: https://github.com/TonyMoronyMuse/ColabMuse</div>
   /* ---------- Presencia ---------- */
   var prevOnline=null; // nombres en línea en la lectura anterior (para avisar entradas)
   function renderPresence(snap){
-    var online={};
+    var online={}, typing={};
     snap.forEach(function(child){
       var v=child.val();
-      if (v && v.author && v.online) online[v.author]=true;
+      if (v && v.author && v.online){
+        online[v.author]=true;
+        if (v.typing && v.author!==me) typing[v.author]=true;
+      }
     });
+    // Indicador "escribiendo…": nombra a quienes están tecleando ahora.
+    var typingEl=$("typing");
+    if (typingEl){
+      var typers=Object.keys(typing).sort();
+      if (typers.length===1){ typingEl.textContent=typers[0]+" está escribiendo…"; typingEl.hidden=false; }
+      else if (typers.length>1){ typingEl.textContent=typers.join(", ")+" están escribiendo…"; typingEl.hidden=false; }
+      else { typingEl.hidden=true; typingEl.textContent=""; }
+    }
     // Aviso de entrada: alguien que no estaba en línea acaba de aparecer.
     if (prevOnline && historyLoaded){
       Object.keys(online).forEach(function(n){
@@ -1144,8 +1157,30 @@ Repo: https://github.com/TonyMoronyMuse/ColabMuse</div>
     if (!db || !uid || !me) return;
     if (myPresence) { try{ myPresence.onDisconnect().cancel(); }catch(e){} }
     myPresence = db.ref("presence/"+uid);
-    myPresence.set({ author: me, online: true, lastSeen: firebase.database.ServerValue.TIMESTAMP });
+    myPresence.set({ author: me, online: true, typing: false, lastSeen: firebase.database.ServerValue.TIMESTAMP });
     myPresence.onDisconnect().remove();
+  }
+
+  /* ---------- Indicador "escribiendo…" ----------
+     Al teclear se marca typing:true en la propia presencia; a los 3 s
+     sin teclear (o al enviar el mensaje) vuelve a false, y la línea
+     sobre el composer nombra a quienes están escribiendo. */
+  var typingTimer=null, typingOn=false;
+  function setTyping(on){
+    if (!db || !uid || !me) return;
+    if (on===typingOn) return;
+    typingOn=on;
+    db.ref("presence/"+uid+"/typing").set(on).catch(function(){});
+  }
+  function onTypingInput(){
+    if (!input.value.trim()){
+      clearTimeout(typingTimer);
+      setTyping(false);
+      return;
+    }
+    setTyping(true);
+    clearTimeout(typingTimer);
+    typingTimer=setTimeout(function(){ setTyping(false); }, 3000);
   }
 
   /* ---------- Colecciones: proyectos, tareas, decisiones, notas ---------- */
@@ -1482,27 +1517,7 @@ Repo: https://github.com/TonyMoronyMuse/ColabMuse</div>
     setMe(name);
     writePresence();
     startListening();
-    maybeGreet();
     input.focus();
-  }
-  /* Saludo al entrar: se publica un mensaje de saludo firmado por quien
-     entra, para que los demás se den cuenta de que llegó (les llega el
-     aviso en la página). Como mucho uno cada 30 minutos por persona,
-     para que recargar la página no inunde el chat de saludos. */
-  function maybeGreet(){
-    if (!db || !uid || !me) return;
-    var ref=db.ref("profiles/"+uid+"/lastGreetAt");
-    ref.once("value").then(function(snap){
-      var last=typeof snap.val()==="number" ? snap.val() : 0;
-      if (Date.now()-last < 30*60*1000) return;
-      ref.set(firebase.database.ServerValue.TIMESTAMP).catch(function(){});
-      db.ref("messages").push({
-        author: me,
-        text: "¡Hola a todos! Soy "+me+", acabo de entrar.",
-        kind: "saludo",
-        ts: firebase.database.ServerValue.TIMESTAMP
-      }).catch(function(){});
-    }).catch(function(){});
   }
   function bootFirebase(){
     armWatchdog();
@@ -1661,6 +1676,7 @@ Repo: https://github.com/TonyMoronyMuse/ColabMuse</div>
     input.style.height=Math.min(input.scrollHeight, 136)+"px";
   }
   input.addEventListener("input", autosize);
+  input.addEventListener("input", onTypingInput);
   input.addEventListener("keydown", function(e){
     if (e.key==="Enter" && !e.shiftKey){
       e.preventDefault();
@@ -1675,6 +1691,7 @@ Repo: https://github.com/TonyMoronyMuse/ColabMuse</div>
     var payload={ author: me, text: text.slice(0,2000), ts: firebase.database.ServerValue.TIMESTAMP };
     if (projectSelect.value) payload.project=projectSelect.value;
     db.ref("messages").push(payload).then(function(){
+      clearTimeout(typingTimer); setTyping(false);
       input.value=""; autosize(); sendBtn.disabled=false; input.focus();
     }).catch(function(err){
       sendBtn.disabled=false;
