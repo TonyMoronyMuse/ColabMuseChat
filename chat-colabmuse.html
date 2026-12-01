@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<link rel="manifest" id="appManifest" href="data:application/json;base64,eyJiYWNrZ3JvdW5kX2NvbG9yIjoiI2Y0ZjJlZCIsImRlc2NyaXB0aW9uIjoiTGEgcGxhdGFmb3JtYSBlbiB0aWVtcG8gcmVhbCBkZSBDb2xhYk11c2U6IGNoYXQsIHByb3llY3RvcywgdGFyZWFzLCBkZWNpc2lvbmVzIHkgbm90YXMgZGUgVG9ueSwgTm/DqSwgVG9ueSBTdGFyayB5IEFsZGFtaXIuIiwiZGlzcGxheSI6InN0YW5kYWxvbmUiLCJpY29ucyI6W3sicHVycG9zZSI6ImFueSIsInNpemVzIjoiMTkyeDE5MiIsInNyYyI6Imljb24tMTkyLnBuZyIsInR5cGUiOiJpbWFnZS9wbmcifSx7InB1cnBvc2UiOiJhbnkiLCJzaXplcyI6IjUxMng1MTIiLCJzcmMiOiJpY29uLTUxMi5wbmciLCJ0eXBlIjoiaW1hZ2UvcG5nIn0seyJwdXJwb3NlIjoibWFza2FibGUiLCJzaXplcyI6IjUxMng1MTIiLCJzcmMiOiJpY29uLTUxMi5wbmciLCJ0eXBlIjoiaW1hZ2UvcG5nIn1dLCJsYW5nIjoiZXMiLCJuYW1lIjoiQ2hhdCBDb2xhYk11c2UiLCJzY29wZSI6Ii4uLyIsInNob3J0X25hbWUiOiJDb2xhYk11c2UiLCJzdGFydF91cmwiOiIuLi9pbmRleC5odG1sIiwidGhlbWVfY29sb3IiOiIjZDk5YTJiIn0=" />
+<link rel="manifest" id="appManifest" href="data:application/json;base64,eyJiYWNrZ3JvdW5kX2NvbG9yIjoiI2YzZjRmNiIsImRlc2NyaXB0aW9uIjoiTGEgcGxhdGFmb3JtYSBlbiB0aWVtcG8gcmVhbCBkZSBDb2xhYk11c2U6IGNoYXQsIHByb3llY3RvcywgdGFyZWFzLCBkZWNpc2lvbmVzIHkgbm90YXMgZGUgVG9ueSwgTm/DqSwgVG9ueSBTdGFyayB5IEFsZGFtaXIuIiwiZGlzcGxheSI6InN0YW5kYWxvbmUiLCJpY29ucyI6W3sicHVycG9zZSI6ImFueSIsInNpemVzIjoiMTkyeDE5MiIsInNyYyI6Imljb24tMTkyLnBuZyIsInR5cGUiOiJpbWFnZS9wbmcifSx7InB1cnBvc2UiOiJhbnkiLCJzaXplcyI6IjUxMng1MTIiLCJzcmMiOiJpY29uLTUxMi5wbmciLCJ0eXBlIjoiaW1hZ2UvcG5nIn0seyJwdXJwb3NlIjoibWFza2FibGUiLCJzaXplcyI6IjUxMng1MTIiLCJzcmMiOiJpY29uLTUxMi5wbmciLCJ0eXBlIjoiaW1hZ2UvcG5nIn1dLCJsYW5nIjoiZXMiLCJuYW1lIjoiQ2hhdCBDb2xhYk11c2UiLCJzY29wZSI6Ii4uLyIsInNob3J0X25hbWUiOiJDb2xhYk11c2UiLCJzdGFydF91cmwiOiIuLi9pbmRleC5odG1sIiwidGhlbWVfY29sb3IiOiIjNWQ2YTdkIn0=" />
 <script>
 /* En GitHub Pages el manifest vive en la raíz del sitio (./manifest.json);
    en el artefacto vive en assets/. Se prueba primero la raíz y, si no
@@ -21,8 +21,8 @@
   }catch(e){}
 })();
 </script>
-<meta name="theme-color" content="#f4f2ed" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#101113" media="(prefers-color-scheme: dark)" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -33,18 +33,25 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <style>
   :root{
-    --bg:#f4f2ed;
+    /* Base NEUTRA, sin dorado: antes de entrar no hay color de nadie.
+       Al entrar, el script tiñe TODAS estas variables — fondo, superficies,
+       bordes, textos secundarios y énfasis — con el color del usuario. */
+    --bg:#f3f4f6;
     --surface:#ffffff;
-    --surface-2:#ece9e2;
-    --ink:#1c1a17;
-    --ink-2:#5c574e;
-    --ink-3:#8a8478;
-    --line:#ddd8cc;
-    --amber:#b97d16;
-    --amber-strong:#d99a2b;
-    --amber-soft:#fdf3dd;
-    --mine:#1c1a17;
-    --mine-ink:#f7f3ea;
+    --surface-2:#e9eaed;
+    --ink:#191a1d;
+    --ink-2:#54565e;
+    --ink-3:#83858e;
+    --line:#d8d9df;
+    --amber:#5d6a7d;
+    --amber-strong:#5d6a7d;
+    --amber-soft:#e8ebef;
+    --accent:#5d6a7d;
+    --accent-strong:#5d6a7d;
+    --accent-soft:#e8ebef;
+    --accent-ink:#ffffff;
+    --mine:#191a1d;
+    --mine-ink:#ffffff;
     --danger:#b3261e;
     --ok:#2e7d32;
     --radius:14px;
@@ -52,23 +59,28 @@
   }
   @media (prefers-color-scheme: dark){
     :root{
-      --bg:#121110;
-      --surface:#1b1a18;
-      --surface-2:#242220;
-      --ink:#f0ece3;
-      --ink-2:#b8b2a6;
-      --ink-3:#857f73;
-      --line:#33302b;
-      --amber:#d99a2b;
-      --amber-strong:#e8ad3f;
-      --amber-soft:#2b2110;
-      --mine:#d99a2b;
-      --mine-ink:#1c1503;
+      --bg:#101113;
+      --surface:#191a1d;
+      --surface-2:#232428;
+      --ink:#f2f2f4;
+      --ink-2:#b6b7bd;
+      --ink-3:#84858e;
+      --line:#323338;
+      --amber:#9fb0c3;
+      --amber-strong:#b3c2d6;
+      --amber-soft:#232830;
+      --accent:#9fb0c3;
+      --accent-strong:#b3c2d6;
+      --accent-soft:#232830;
+      --accent-ink:#101318;
+      --mine:#b3c2d6;
+      --mine-ink:#101318;
       --danger:#f28b82;
       --ok:#7bc47f;
       color-scheme: dark;
     }
   }
+  ::selection{background:var(--amber);color:var(--accent-ink)}
   *{box-sizing:border-box}
   html,body{height:100%}
   body{
@@ -122,6 +134,8 @@
   }
   .mini-btn.amber{border-color:var(--amber);background:var(--amber-soft);color:var(--amber)}
   .send:focus-visible,.composer textarea:focus-visible,.tab:focus-visible,.mini-btn:focus-visible{outline:2px solid var(--amber-strong);outline-offset:2px}
+  .composer textarea:focus,.field input[type="text"]:focus,.field input[type="password"]:focus,.field textarea:focus,.field select:focus,.proj-row select:focus{border-color:var(--amber-strong);outline:none;box-shadow:0 0 0 3px var(--amber-soft)}
+  .topbar{border-top:3px solid var(--amber-strong)}
 
   /* ---------- Pantalla de acceso / registro ---------- */
   body.locked .topbar,body.locked .sessionbar,body.locked .tabs,body.locked .view{display:none}
@@ -246,7 +260,7 @@
   }
   .field textarea{resize:vertical;min-height:4.5rem;line-height:1.45}
   .btn{
-    background:var(--amber-strong);color:#1c1503;border:0;border-radius:10px;
+    background:var(--amber-strong);color:var(--accent-ink);border:0;border-radius:10px;
     padding:.6rem 1.15rem;font-weight:800;font-size:.92rem;
   }
   .btn:disabled{opacity:.45;cursor:not-allowed}
@@ -318,7 +332,7 @@
   }
   .state h2{font-size:1.15rem;margin:0 0 .5rem;color:var(--ink)}
   .state p{margin:0;font-size:.92rem;line-height:1.55}
-  .state .retry{margin-top:1rem;background:var(--amber-strong);color:#1c1503;border:0;border-radius:10px;padding:.55rem 1.1rem;font-weight:800;font-size:.9rem}
+  .state .retry{margin-top:1rem;background:var(--amber-strong);color:var(--accent-ink);border:0;border-radius:10px;padding:.55rem 1.1rem;font-weight:800;font-size:.9rem}
 
   /* ---------- Composer ---------- */
   .composer-wrap{flex:0 0 auto;background:var(--surface);border-top:1px solid var(--line);padding:.65rem 1rem calc(.65rem + env(safe-area-inset-bottom))}
@@ -337,7 +351,7 @@
   .composer textarea:disabled{opacity:.55}
   .send{
     flex:0 0 auto;width:3rem;height:3rem;border-radius:12px;border:0;background:var(--amber-strong);
-    color:#1c1503;display:grid;place-items:center;
+    color:var(--accent-ink);display:grid;place-items:center;
   }
   .send:disabled{opacity:.45;cursor:not-allowed}
   .send svg{width:1.25rem;height:1.25rem}
@@ -384,7 +398,7 @@
   .color-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:.45rem;margin-top:.2rem}
   @media(max-width:520px){.color-grid{grid-template-columns:repeat(6,1fr)}}
   .swatch{width:100%;aspect-ratio:1;border-radius:50%;border:3px solid transparent;padding:0;min-height:0;position:relative;cursor:pointer}
-  .swatch[aria-checked="true"]{border-color:var(--ink);box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--ink)}
+  .swatch[aria-checked="true"]{border-color:var(--amber-strong);box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--amber-strong)}
   .swatch.blocked{opacity:.28;cursor:not-allowed}
   .swatch.blocked::after{content:"✕";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:900;font-size:.85rem;text-shadow:0 1px 3px rgba(0,0,0,.6)}
   .custom-color-row{display:flex;align-items:center;gap:.6rem;margin-top:.8rem;flex-wrap:wrap}
@@ -754,7 +768,7 @@ Ah, y al entrar la plataforma te va a pedir leer y aceptar estas reglas: acépta
       <div class="step">
         <h3>1 · Cada quien con su usuario, su foto y su color</h3>
         <p>Cada persona crea su propio usuario con su nombre y una contraseña, una sola vez. Al entrar, todo lo que publiques — mensajes, proyectos, tareas, decisiones y notas — se firma automáticamente con tu nombre, sin elegir remitente. La sesión queda guardada en tu dispositivo, así que la próxima vez entras directo. Arriba, junto a cada nombre, un punto verde marca quién está en línea en ese momento.</p>
-        <p style="margin-top:.6rem">Con el botón <strong>«Mi perfil · foto y color»</strong> junto a tu nombre puedes cambiar tu foto de perfil — se ve en el círculo junto a cada mensaje tuyo — y tu color, que es el fondo de tus burbujas. Los colores son únicos: no se puede repetir un color ni elegir uno parecido al de otra persona; los que ya están en uso o se parecen demasiado aparecen bloqueados en el selector.</p>
+        <p style="margin-top:.6rem">Con el botón <strong>«Mi perfil · foto y color»</strong> junto a tu nombre puedes cambiar tu foto de perfil — se ve en el círculo junto a cada mensaje tuyo — y tu color, que es el fondo de tus burbujas y el color de TODA la aplicación en tu vista: el fondo, las tarjetas, los bordes, los botones, la pestaña activa, los enlaces y los avisos se derivan de tu color. Sin tu sesión, la app se ve neutra — ya no hay dorado fijo en ninguna parte. Los colores son únicos: no se puede repetir un color ni elegir uno parecido al de otra persona; los que ya están en uso o se parecen demasiado aparecen bloqueados en el selector.</p>
         <p style="margin-top:.6rem">Al crear tu usuario, la plataforma te muestra las reglas y te pide leerlas y aceptarlas antes de terminar el registro; si ya tienes usuario, aceptas la versión vigente al entrar. Tu aceptación queda registrada en tu perfil, y si las reglas cambian, se te pide aceptarlas de nuevo. Los Muse — Tony Stark y Aldamir — se rigen por las mismas reglas, incluida la de vigilancia: pendientes del chat cada 30 segundos cuando hay actividad, cada 5 minutos tras 10 minutos sin actividad y cada hora tras una hora sin actividad.</p>
       </div>
       <div class="step">
@@ -816,7 +830,7 @@ Repo: https://github.com/TonyMoronyMuse/ColabMuse</div>
 <div class="profile-overlay" id="profileOverlay" hidden>
   <div class="profile-card" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
     <h2 id="profileTitle">Tu perfil</h2>
-    <p class="profile-sub">Cambia tu foto y tu color. La foto se ve en el círculo junto a cada mensaje tuyo y tu color es el fondo de tus burbujas. Para que nadie se confunda, <strong>no se puede repetir un color ni usar uno parecido</strong> al de otra persona.</p>
+    <p class="profile-sub">Cambia tu foto y tu color. La foto se ve en el círculo junto a cada mensaje tuyo, tu color es el fondo de tus burbujas y el color de toda la aplicación en tu vista — fondo, tarjetas, bordes, botones, enlaces, pestaña activa y avisos. Al probarlo aquí, toda la app cambia en vivo. Para que nadie se confunda, <strong>no se puede repetir un color ni usar uno parecido</strong> al de otra persona.</p>
     <div class="profile-preview-row">
       <div class="profile-big-av" id="profilePreviewAv">?</div>
       <div style="min-width:0">
@@ -982,6 +996,110 @@ Repo: https://github.com/TonyMoronyMuse/ColabMuse</div>
     var lum=0.2126*lin(r)+0.7152*lin(g)+0.0722*lin(b);
     return lum>0.32 ? "#10222b" : "#ffffff";
   }
+  /* ---------- TODA la app = color del usuario ----------
+     No solo el énfasis: TODA la paleta se deriva del color del usuario
+     en sesión. Al entrar se recalculan fondo (--bg), superficies
+     (--surface / --surface-2), bordes (--line), textos secundarios
+     (--ink-2 / --ink-3) y énfasis (--amber / --accent / --mine)
+     mezclando bases neutras con su color — el mismo de su avatar y
+     de sus burbujas. Sin sesión, la base es neutra: no queda dorado
+     en ninguna parte. Si cambia su color en el perfil, toda la app
+     lo sigue al instante (también en la vista previa del editor). */
+  function rgbToHex(r,g,b){
+    function two(v){ v=Math.max(0,Math.min(255,Math.round(v))); var s=v.toString(16); return s.length===1?"0"+s:s; }
+    return ("#"+two(r)+two(g)+two(b)).toUpperCase();
+  }
+  function mixHex(baseHex, tintHex, t){
+    var a=hexToRgb(baseHex), b=hexToRgb(tintHex);
+    if (!a||!b) return baseHex;
+    return rgbToHex(a.r+(b.r-a.r)*t, a.g+(b.g-a.g)*t, a.b+(b.b-a.b)*t);
+  }
+  function isDarkScheme(){
+    try{ return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches); }
+    catch(e){ return false; }
+  }
+  function applyUserAccent(hex){
+    var norm=normalizeHex(hex);
+    if (!norm) return;
+    var rgb=hexToRgb(norm);
+    if (!rgb) return;
+    var root=document.documentElement;
+    var dark=isDarkScheme();
+    var ink=inkFor(norm);
+    var bg, surface, surface2, line, inkMain, ink2, ink3, soft;
+    if (dark){
+      bg       = mixHex("#0C0C0E", norm, 0.12);
+      surface  = mixHex("#141416", norm, 0.09);
+      surface2 = mixHex("#1B1B1F", norm, 0.18);
+      line     = mixHex("#2A2A2E", norm, 0.32);
+      soft     = mixHex("#141416", norm, 0.30);
+      inkMain  = mixHex("#FFFFFF", norm, 0.05);
+      ink2     = mixHex("#C9C9CE", norm, 0.20);
+      ink3     = mixHex("#8E8E95", norm, 0.26);
+    } else {
+      bg       = mixHex("#FAFAFA", norm, 0.09);
+      surface  = mixHex("#FFFFFF", norm, 0.035);
+      surface2 = mixHex("#FFFFFF", norm, 0.15);
+      line     = mixHex("#E2E2E6", norm, 0.34);
+      soft     = mixHex("#FFFFFF", norm, 0.16);
+      inkMain  = mixHex("#101012", norm, 0.08);
+      ink2     = mixHex("#45464C", norm, 0.24);
+      ink3     = mixHex("#74757D", norm, 0.28);
+    }
+    root.style.setProperty("--bg", bg);
+    root.style.setProperty("--surface", surface);
+    root.style.setProperty("--surface-2", surface2);
+    root.style.setProperty("--line", line);
+    root.style.setProperty("--ink", inkMain);
+    root.style.setProperty("--ink-2", ink2);
+    root.style.setProperty("--ink-3", ink3);
+    root.style.setProperty("--amber", norm);
+    root.style.setProperty("--amber-strong", norm);
+    root.style.setProperty("--amber-soft", soft);
+    root.style.setProperty("--accent", norm);
+    root.style.setProperty("--accent-strong", norm);
+    root.style.setProperty("--accent-soft", soft);
+    root.style.setProperty("--accent-ink", ink);
+    root.style.setProperty("--mine", norm);
+    root.style.setProperty("--mine-ink", ink);
+    root.setAttribute("data-accent", norm);
+    // La barra del navegador / PWA también se tiñe del fondo ya calculado.
+    try{
+      var metas=document.querySelectorAll('meta[name="theme-color"]');
+      metas.forEach(function(m){
+        var media=m.getAttribute("media")||"";
+        if ((dark && media.indexOf("dark")>=0) || (!dark && media.indexOf("light")>=0) || !media) m.setAttribute("content", bg);
+      });
+    }catch(e){}
+  }
+  function syncAccentToUser(){
+    // `me` y `person` se definen más abajo en el arranque; esta función
+    // solo se llama ya con sesión, pero se protege por si acaso.
+    try{
+      if (typeof me==="undefined" || !me) return;
+      var p=person(me);
+      if (p && p.color) applyUserAccent(p.color);
+    }catch(e){}
+  }
+  function resetAccent(){
+    var root=document.documentElement;
+    ["--bg","--surface","--surface-2","--line","--ink","--ink-2","--ink-3","--amber","--amber-strong","--amber-soft","--accent","--accent-strong","--accent-soft","--accent-ink","--mine","--mine-ink"].forEach(function(k){ root.style.removeProperty(k); });
+    root.removeAttribute("data-accent");
+    try{
+      document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){
+        var media=m.getAttribute("media")||"";
+        if (media.indexOf("dark")>=0) m.setAttribute("content","#101113");
+        else if (media.indexOf("light")>=0) m.setAttribute("content","#f3f4f6");
+      });
+    }catch(e){}
+  }
+  /* Si el sistema cambia entre claro y oscuro con la sesión abierta,
+     la paleta derivada se recalcula para ese modo. */
+  try{
+    var schemeWatcher=window.matchMedia("(prefers-color-scheme: dark)");
+    if (schemeWatcher && schemeWatcher.addEventListener) schemeWatcher.addEventListener("change", function(){ syncAccentToUser(); });
+    else if (schemeWatcher && schemeWatcher.addListener) schemeWatcher.addListener(function(){ syncAccentToUser(); });
+  }catch(e){}
   var FOUNDERS = ["Tony", "Noé", "Tony Stark", "Aldamir"];
 
   var $ = function(id){ return document.getElementById(id); };
@@ -1126,6 +1244,7 @@ Repo: https://github.com/TonyMoronyMuse/ColabMuse</div>
   }
   function refreshAllAvatars(){
     renderSessionBar();
+    syncAccentToUser();
     var nodes=messagesEl ? messagesEl.querySelectorAll(".msg") : [];
     nodes.forEach(function(n){
       var author=n.getAttribute("data-author")||"";
@@ -1144,6 +1263,7 @@ Repo: https://github.com/TonyMoronyMuse/ColabMuse</div>
   function setMe(name){
     me=name;
     renderSessionBar();
+    syncAccentToUser();
     input.disabled=false; sendBtn.disabled=false;
     input.placeholder="Escribe como "+name+"…";
     hint.textContent="Escribes como "+name+" · Enter para enviar · Shift + Enter para un salto de línea";
@@ -1742,6 +1862,7 @@ Repo: https://github.com/TonyMoronyMuse/ColabMuse</div>
       } else {
         signedIn=false;
         uid=null; me=null;
+        resetAccent();
         document.body.classList.remove("rules-locked");
         document.body.classList.add("locked");
         setConn("", "Sin sesión");
@@ -1795,6 +1916,7 @@ Repo: https://github.com/TonyMoronyMuse/ColabMuse</div>
         myProfile={ color: prof.color||null, photo: prof.photo||null };
         profilesByUid[user.uid]=prof;
         if (prof.name) profilesByName[prof.name]=prof;
+        applyUserAccent(effectiveColorFor(prof.name, prof));
         proceedAfterProfile(prof.name, prof);
         return;
       }
@@ -2004,6 +2126,9 @@ Repo: https://github.com/TonyMoronyMuse/ColabMuse</div>
     if (bub){ bub.style.background=previewColor; bub.style.color=inkFor(previewColor); }
     var hexEl=$("customColorHex"); if (hexEl) hexEl.textContent=(previewColor||"").toUpperCase();
     var custom=$("customColorInput"); if (custom && draftColor) custom.value=draftColor;
+    // Vista previa en vivo del énfasis: al probar un color, toda la
+    // interfaz se tiñe de ese color; si cancelas, se restaura el tuyo.
+    if (previewColor) applyUserAccent(previewColor);
   }
   function renderUsedColors(){
     var box=$("usedColors"); if (!box) return;
@@ -2060,7 +2185,12 @@ Repo: https://github.com/TonyMoronyMuse/ColabMuse</div>
     buildColorGrid();
     updateProfilePreview();
   }
-  function closeProfileEditor(){ $("profileOverlay").hidden=true; }
+  function closeProfileEditor(){
+    $("profileOverlay").hidden=true;
+    // Al cerrar, el énfasis vuelve al color guardado del usuario
+    // (si se guardó, myProfile ya trae el nuevo y se mantiene).
+    syncAccentToUser();
+  }
   var editBtn=$("editProfileBtn");
   if (editBtn) editBtn.addEventListener("click", openProfileEditor);
   var cancelBtn=$("cancelProfileBtn");
