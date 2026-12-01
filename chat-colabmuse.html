@@ -319,8 +319,6 @@
   .send:disabled{opacity:.45;cursor:not-allowed}
   .send svg{width:1.25rem;height:1.25rem}
   .hint{margin:.45rem 0 0;font-size:.75rem;color:var(--ink-3)}
-  .typing{margin:.5rem 0 0;font-size:.82rem;font-weight:600;font-style:italic;color:var(--amber)}
-  .typing[hidden]{display:none}
 
   /* ---------- Avisos: botón, toast ---------- */
   .notify-btn{
@@ -454,7 +452,6 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg>
           </button>
         </form>
-        <p class="typing" id="typingLine" hidden></p>
         <p class="hint" id="hint">Enter para enviar · Shift + Enter para un salto de línea</p>
       </div>
     </footer>
@@ -809,7 +806,6 @@ Repo: https://github.com/TonyMoronyMuse/ColabMuse</div>
   var historyLoaded = false; // true cuando ya bajó el historial inicial (para no avisar por mensajes viejos)
   var swReg = null;          // registro del service worker (PWA + push)
   var fcmToken = null;       // token FCM de este dispositivo, si se obtuvo
-  var typingRef = null, typingTimer = null, lastTypeWrite = 0, typingData = {};
 
   /* ---------- Pestañas ---------- */
   var tabBtns = document.querySelectorAll(".tab");
@@ -903,12 +899,9 @@ Repo: https://github.com/TonyMoronyMuse/ColabMuse</div>
     var nodes=messagesEl.querySelectorAll(".msg");
     nodes.forEach(function(n){ n.classList.toggle("mine", n.getAttribute("data-author")===me); });
     writePresence();
-    stopTyping();
-    renderTyping();
     saveToken();
   }
   $("logoutBtn").addEventListener("click", function(){
-    stopTyping();
     if (myPresence){ try{ myPresence.remove(); }catch(e){} }
     firebase.auth().signOut().catch(function(){});
   });
@@ -1546,8 +1539,6 @@ Repo: https://github.com/TonyMoronyMuse/ColabMuse</div>
     /* El primer evento "value" llega tras bajar el historial inicial:
        desde ahí, los child_added sí son mensajes nuevos y pueden avisar. */
     ref.on("value", function(){ historyLoaded=true; });
-    db.ref("typing").on("value", function(snap){ typingData = snap.val() || {}; renderTyping(); });
-    setInterval(renderTyping, 2000); /* barre las entradas de "escribiendo" que vencen */
     initPush();
     setTimeout(function(){
       if (total===0) showState("Todavía no hay mensajes","Este es el chat en tiempo real de ColabMuse. Ya entraste con tu usuario, así que manda el primer mensaje: se firma con tu nombre. Las demás pestañas traen los proyectos, las tareas, las decisiones y las notas del hub.");
@@ -1567,46 +1558,6 @@ Repo: https://github.com/TonyMoronyMuse/ColabMuse</div>
     db.ref("decisions").on("value", renderDecisions);
     db.ref("notes").on("value", renderNotes);
     scrollEl.scrollTop = scrollEl.scrollHeight;
-  }
-
-  /* ---------- Indicador "escribiendo…" ----------
-     Al teclear se escribe /typing/{autor} = {author, ts} (con un tope de
-     una escritura cada 2 s); a los 3 s sin teclear — o al enviar — se
-     borra. Al leer, se ignoran la entrada propia y las de más de ~6 s. */
-  function pokeTyping(){
-    if (!db || !me) return;
-    if (!typingRef || typingRef.key!==me){
-      typingRef = db.ref("typing/"+me);
-      try{ typingRef.onDisconnect().remove(); }catch(e){}
-    }
-    var now=Date.now();
-    if (now-lastTypeWrite>2000){
-      lastTypeWrite=now;
-      typingRef.set({ author: me, ts: now }).catch(function(){});
-    }
-    clearTimeout(typingTimer);
-    typingTimer=setTimeout(stopTyping, 3000);
-  }
-  function stopTyping(){
-    clearTimeout(typingTimer);
-    lastTypeWrite=0;
-    if (typingRef){ var r=typingRef; typingRef=null; r.remove().catch(function(){}); }
-  }
-  function renderTyping(){
-    var line=$("typingLine");
-    if (!line) return;
-    var now=Date.now(), names=[];
-    Object.keys(typingData).forEach(function(k){
-      var v=typingData[k];
-      if (!v || !v.author || v.author===me) return;
-      var age=now-(typeof v.ts==="number" ? v.ts : 0);
-      if (age<6000 && age>-6000) names.push(v.author);
-    });
-    if (!names.length){ line.hidden=true; line.textContent=""; return; }
-    line.textContent = names.length===1
-      ? names[0]+" está escribiendo…"
-      : names.join(", ")+" están escribiendo…";
-    line.hidden=false;
   }
 
   /* ---------- Aviso en la página (toast) + notificación del sistema ---------- */
@@ -1710,7 +1661,6 @@ Repo: https://github.com/TonyMoronyMuse/ColabMuse</div>
     input.style.height=Math.min(input.scrollHeight, 136)+"px";
   }
   input.addEventListener("input", autosize);
-  input.addEventListener("input", pokeTyping);
   input.addEventListener("keydown", function(e){
     if (e.key==="Enter" && !e.shiftKey){
       e.preventDefault();
@@ -1721,7 +1671,6 @@ Repo: https://github.com/TonyMoronyMuse/ColabMuse</div>
     e.preventDefault();
     var text=input.value.trim();
     if (!text || !me || !db) return;
-    stopTyping();
     sendBtn.disabled=true;
     var payload={ author: me, text: text.slice(0,2000), ts: firebase.database.ServerValue.TIMESTAMP };
     if (projectSelect.value) payload.project=projectSelect.value;
