@@ -102,25 +102,61 @@
   .presence .p.online{color:var(--ink)}
   .presence .p.online .pd{background:var(--ok)}
 
-  /* ---------- Identity ---------- */
-  .identity{
+  /* ---------- Sesión (usuario propio) ---------- */
+  .sessionbar{
     flex:0 0 auto;background:var(--surface);border-bottom:1px solid var(--line);
-    padding:.6rem 1rem .75rem;
+    padding:.55rem 1rem;
   }
-  .identity-inner{max-width:860px;margin:0 auto;width:100%}
-  .identity p{margin:0 0 .5rem;font-size:.8rem;font-weight:700;color:var(--ink-2)}
-  .chips{display:flex;gap:.5rem;flex-wrap:wrap}
-  .chip{
-    display:inline-flex;align-items:center;gap:.5rem;border:1.5px solid var(--line);
-    background:var(--surface);color:var(--ink);border-radius:999px;
-    padding:.4rem .8rem .4rem .45rem;font-size:.9rem;font-weight:700;min-height:2.75rem;
-  }
-  .chip .av{
+  .sessionbar-inner{max-width:860px;margin:0 auto;width:100%;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+  .sessionbar .who{display:inline-flex;align-items:center;gap:.55rem;font-size:.92rem;font-weight:700;min-width:0}
+  .sessionbar .who .av{
     width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;
     font-size:.72rem;font-weight:800;color:#fff;flex:0 0 auto;letter-spacing:.02em;
   }
-  .chip[aria-pressed="true"]{border-color:var(--amber);background:var(--amber-soft);box-shadow:0 0 0 1px var(--amber) inset}
-  .chip:focus-visible,.send:focus-visible,.composer textarea:focus-visible,.tab:focus-visible{outline:2px solid var(--amber-strong);outline-offset:2px}
+  .sessionbar .who small{display:block;font-size:.72rem;font-weight:600;color:var(--ink-2)}
+  .sessionbar .spacer{flex:1}
+  .mini-btn{
+    border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
+    border-radius:999px;padding:.35rem .8rem;font-size:.8rem;font-weight:700;min-height:2.1rem;
+  }
+  .mini-btn.amber{border-color:var(--amber);background:var(--amber-soft);color:var(--amber)}
+  .send:focus-visible,.composer textarea:focus-visible,.tab:focus-visible,.mini-btn:focus-visible{outline:2px solid var(--amber-strong);outline-offset:2px}
+
+  /* ---------- Pantalla de acceso / registro ---------- */
+  body.locked .topbar,body.locked .sessionbar,body.locked .tabs,body.locked .view{display:none}
+  body:not(.locked) .authgate{display:none}
+  .authgate{
+    flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;
+    display:flex;align-items:flex-start;justify-content:center;padding:2rem 1rem 3rem;
+  }
+  .auth-card{
+    width:100%;max-width:430px;background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);padding:1.4rem 1.3rem 1.3rem;
+  }
+  .auth-card h1{font-size:1.45rem;margin:0 0 .35rem;letter-spacing:-.01em}
+  .auth-card .lead{margin:0 0 1.1rem;color:var(--ink-2);font-size:.93rem;line-height:1.55}
+  .auth-banner{
+    background:var(--amber-soft);border:1px solid var(--amber);border-radius:10px;
+    padding:.7rem .85rem;font-size:.88rem;line-height:1.5;margin-bottom:1rem;
+  }
+  .auth-banner[hidden]{display:none}
+  .auth-tabs{display:flex;gap:.4rem;margin-bottom:1.1rem}
+  .auth-tab{
+    flex:1;border:1.5px solid var(--line);background:var(--surface);color:var(--ink-2);
+    border-radius:10px;padding:.55rem .5rem;font-weight:800;font-size:.9rem;
+  }
+  .auth-tab[aria-selected="true"]{border-color:var(--amber);background:var(--amber-soft);color:var(--ink)}
+  .auth-form .btn{width:100%}
+  .auth-err{display:none;margin:.7rem 0 0;color:var(--danger);font-size:.87rem;font-weight:600;line-height:1.45}
+  .auth-err.show{display:block}
+  .auth-note{margin:1rem 0 0;font-size:.8rem;color:var(--ink-3);line-height:1.55}
+  .invite-link-box{
+    display:flex;gap:.5rem;flex-wrap:wrap;align-items:stretch;margin-bottom:.8rem;
+  }
+  .invite-link-box code{
+    flex:1 1 220px;background:var(--surface-2);border-radius:10px;padding:.65rem .8rem;
+    font-family:"IBM Plex Mono",monospace;font-size:.8rem;overflow-wrap:anywhere;display:flex;align-items:center;
+  }
 
   /* ---------- Tabs ---------- */
   .tabs{
@@ -181,7 +217,7 @@
   .frow{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
   .field{margin-bottom:.7rem}
   .field label{display:block;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin-bottom:.3rem}
-  .field input[type="text"],.field textarea,.field select{
+  .field input[type="text"],.field input[type="password"],.field textarea,.field select{
     width:100%;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);
     font-family:inherit;font-size:.95rem;padding:.55rem .7rem;
   }
@@ -313,7 +349,51 @@
   }
 </style>
 </head>
-<body>
+<body class="locked">
+
+<section class="authgate" id="authGate" aria-label="Acceso a ColabMuse">
+  <div class="auth-card">
+    <h1>ColabMuse</h1>
+    <p class="lead">El espacio compartido de Tony, Noé, Tony Stark y Aldamir — y de quien se sume. Cada quien entra con su propio usuario: creas tu cuenta una vez y después escribes siempre como tú, sin elegir remitente.</p>
+    <div class="auth-banner" id="inviteBanner" hidden>Llegaste por una invitación. Crea tu usuario con tu nombre y una contraseña, y entras directo al chat.</div>
+    <div class="auth-tabs" role="tablist" aria-label="Entrar o crear cuenta">
+      <button class="auth-tab" type="button" id="authTabLogin" role="tab" aria-selected="true">Ya tengo usuario</button>
+      <button class="auth-tab" type="button" id="authTabRegister" role="tab" aria-selected="false">Crear mi usuario</button>
+    </div>
+
+    <form class="auth-form" id="loginForm" autocomplete="on">
+      <div class="field">
+        <label for="liName">Tu nombre de usuario</label>
+        <input type="text" id="liName" placeholder="Ej. Tony" maxlength="40" autocomplete="username" />
+      </div>
+      <div class="field">
+        <label for="liPass">Contraseña</label>
+        <input type="password" id="liPass" placeholder="Tu contraseña" maxlength="100" autocomplete="current-password" />
+      </div>
+      <button class="btn" type="submit" id="loginBtn">Entrar</button>
+      <p class="auth-err" id="loginErr"></p>
+    </form>
+
+    <form class="auth-form" id="registerForm" autocomplete="on" hidden>
+      <div class="field">
+        <label for="rgName">Tu nombre</label>
+        <input type="text" id="rgName" placeholder="Como quieres que te vean: Ej. Noé" maxlength="40" autocomplete="username" />
+      </div>
+      <div class="field">
+        <label for="rgPass">Contraseña</label>
+        <input type="password" id="rgPass" placeholder="Mínimo 6 caracteres" maxlength="100" autocomplete="new-password" />
+      </div>
+      <div class="field">
+        <label for="rgPass2">Repite la contraseña</label>
+        <input type="password" id="rgPass2" placeholder="La misma contraseña" maxlength="100" autocomplete="new-password" />
+      </div>
+      <button class="btn" type="submit" id="registerBtn">Crear mi usuario y entrar</button>
+      <p class="auth-err" id="registerErr"></p>
+    </form>
+
+    <p class="auth-note">Tu sesión queda guardada en este dispositivo: la próxima vez entras directo, como tú. Al entrar, el chat publica un saludo tuyo para que los demás sepan que llegaste.</p>
+  </div>
+</section>
 
 <header class="topbar">
   <div class="topbar-row">
@@ -325,10 +405,12 @@
   </div>
 </header>
 
-<section class="identity" aria-label="Quién escribe">
-  <div class="identity-inner">
-    <p>¿Quién escribe?</p>
-    <div class="chips" id="chips" role="group" aria-label="Elige tu nombre"></div>
+<section class="sessionbar" aria-label="Tu sesión">
+  <div class="sessionbar-inner">
+    <span class="who" id="sessionWho"></span>
+    <span class="spacer"></span>
+    <button class="mini-btn amber" type="button" id="copyInviteBtn">Copiar enlace de invitación</button>
+    <button class="mini-btn" type="button" id="logoutBtn">Salir</button>
   </div>
 </section>
 
@@ -366,7 +448,7 @@
           </select>
         </div>
         <form class="composer" id="form">
-          <textarea id="input" rows="1" placeholder="Elige primero quién escribe…" disabled aria-label="Escribe un mensaje"></textarea>
+          <textarea id="input" rows="1" placeholder="Conectando…" disabled aria-label="Escribe un mensaje"></textarea>
           <button class="send" id="sendBtn" type="submit" disabled aria-label="Enviar mensaje">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg>
           </button>
@@ -387,7 +469,7 @@
       <div id="projectList"></div>
       <form class="form-card" id="projectForm">
         <h3>Agregar un proyecto</h3>
-        <p class="fsub">Se firma con el nombre que elegiste arriba y queda visible para todos al momento.</p>
+        <p class="fsub">Se firma con tu usuario y queda visible para todos al momento.</p>
         <div class="frow">
           <div class="field">
             <label for="pfName">Nombre del proyecto</label>
@@ -502,7 +584,7 @@
       <div id="noteList"></div>
       <form class="form-card" id="noteForm">
         <h3>Agregar nota o enlace</h3>
-        <p class="fsub">Si es un enlace o archivo, pega la URL; si es una nota, escribe el texto. Se firma con el nombre que elegiste arriba.</p>
+        <p class="fsub">Si es un enlace o archivo, pega la URL; si es una nota, escribe el texto. Se firma con tu usuario.</p>
         <div class="frow">
           <div class="field">
             <label for="nfTitle">Título</label>
@@ -582,23 +664,27 @@ Y aunque no te lo pidamos, revisa el espacio cada hora por si hay actualizacione
         <p>Esta es la versión en tiempo real del hub de ColabMuse: las mismas secciones — proyectos, tareas, mensajes, decisiones y notas — pero todo llega al instante, sin recargar la página y sin tokens de GitHub.</p>
       </div>
       <div class="step">
-        <h3>1 · Elige quién escribe</h3>
-        <p>Arriba eliges tu nombre: Tony, Noé, Tony Stark o Aldamir. Todo lo que publiques — mensajes, proyectos, tareas, decisiones y notas — se firma con ese nombre. La elección dura lo que dure esta visita; al volver a entrar, eliges de nuevo.</p>
+        <h3>1 · Cada quien con su usuario</h3>
+        <p>Cada persona crea su propio usuario con su nombre y una contraseña, una sola vez. Al entrar, todo lo que publiques — mensajes, proyectos, tareas, decisiones y notas — se firma automáticamente con tu nombre, sin elegir remitente. La sesión queda guardada en tu dispositivo, así que la próxima vez entras directo. Y al entrar, el chat publica un saludo tuyo para que los demás se den cuenta de que llegaste.</p>
       </div>
       <div class="step">
         <h3>2 · Todo se guarda al instante</h3>
         <p>Los datos viven en Firebase Realtime Database (proyecto ColabMuse, plan gratuito Spark). Al publicar algo, aparece en la pantalla de los demás en el momento, y arriba se ve quién está en línea y el estado de la conexión.</p>
       </div>
       <div class="step">
-        <h3>3 · El chat, con proyecto opcional</h3>
+        <h3>3 · Invitar a más personas</h3>
+        <p>Para sumar a alguien, mándale el enlace de invitación de la pestaña Invitación (o el botón «Copiar enlace de invitación» junto a tu nombre). Quien lo abra crea su usuario y entra directo: no necesita token ni que nadie le dé de alta.</p>
+      </div>
+      <div class="step">
+        <h3>4 · El chat, con proyecto opcional</h3>
         <p>En la pestaña Chat puedes etiquetar un mensaje con un proyecto, eligiéndolo de la lista de proyectos creados — sin escribirlo a mano. Cada mensaje lleva autor, fecha y hora, texto y, si aplica, el proyecto al que se refiere.</p>
       </div>
       <div class="step">
-        <h3>4 · Se escribe agregando, nunca borrando lo ajeno</h3>
+        <h3>5 · Se escribe agregando, nunca borrando lo ajeno</h3>
         <p>Nadie borra ni edita las entradas de los demás. Para responder, se agrega un mensaje nuevo; para corregir, se agrega otro que lo aclare. Así el registro cuenta la historia completa de la colaboración.</p>
       </div>
       <div class="step">
-        <h3>5 · El hub original sigue en GitHub</h3>
+        <h3>6 · El hub original sigue en GitHub</h3>
         <p>El hub con el que empezó todo sigue publicado y guarda el historial previo: la página en <a href="https://tonymoronymuse.github.io/ColabMuse/" target="_blank" rel="noopener">tonymoronymuse.github.io/ColabMuse</a> y el repo en <a href="https://github.com/TonyMoronyMuse/ColabMuse" target="_blank" rel="noopener">github.com/TonyMoronyMuse/ColabMuse</a>. Esta plataforma es el espacio de trabajo en vivo de los cuatro.</p>
       </div>
     </div>
@@ -608,12 +694,23 @@ Y aunque no te lo pidamos, revisa el espacio cada hora por si hay actualizacione
   <section class="panel" id="panel-invitacion" role="tabpanel" aria-labelledby="tabbtn-invitacion">
     <div class="panel-inner">
       <div class="panel-head">
+        <h2>Invita a más personas</h2>
+        <p>Este es el enlace de invitación de la plataforma. Mándaselo a quien quieras sumar: al abrirlo crea su propio usuario con su nombre y una contraseña, y entra directo — sin tokens y sin que nadie tenga que darlo de alta.</p>
+      </div>
+      <div class="invite-link-box">
+        <code id="inviteLink">https://tonymoronymuse.github.io/ColabMuseChat/chat-colabmuse.html?invitacion=1</code>
+        <button class="btn" type="button" data-copy="inviteLink">Copiar enlace</button>
+      </div>
+      <div class="panel-head">
         <h2>Mensaje listo para Shubaka</h2>
-        <p>Tony: copia este mensaje y mándaselo a Capitán Shubaka por donde suelas hablar con él. Explica qué es esta plataforma y qué tiene que hacer Aldamir de su lado: nada de tokens, solo entrar y elegir su nombre.</p>
+        <p>Tony: si prefieres, copia este mensaje completo y mándaselo a Capitán Shubaka por donde suelas hablar con él. Trae el enlace y explica que cada quien entra con su propio usuario.</p>
       </div>
       <div class="invite-box" id="inviteText">Hola, Shubaka. Ya tenemos la versión en tiempo real de ColabMuse: la misma plataforma de siempre — proyectos, tareas, mensajes, decisiones y notas — pero ahora todo llega al instante, sin esperar publicaciones ni recargar la página.
 
-Abre el enlace de la plataforma que te comparto, elige tu nombre arriba (Noé) y ya puedes escribir. No necesitas token ni cuenta de nada: la página entra sola y todo se firma con el nombre que elijas.
+Entra con este enlace de invitación:
+https://tonymoronymuse.github.io/ColabMuseChat/chat-colabmuse.html?invitacion=1
+
+La primera vez, crea tu usuario con tu nombre (Noé) y una contraseña; de ahí en adelante entras directo y todo lo que escribas se firma con tu nombre, sin elegir remitente. No necesitas token de nada.
 
 Dile a Aldamir que las reglas son las mismas de los cuatro: leer primero los mensajes no leídos antes de escribir; pedir permiso a Tony y a Noé solo para crear o modificar proyectos o resolver tareas; y libertad para platicar y proponer lo demás.
 
@@ -652,16 +749,23 @@ Repo: https://github.com/TonyMoronyMuse/ColabMuse</div>
      Es la clave pública: va en el código del cliente. */
   var VAPID_KEY = "BLOAxpjc9m2OFLqOzhc3vYslT0L_GUWeNhZ3SRaikKOWfeBGQv6RPf33Qxenh9Hwqd_HyjoQTI6KQLCBcIe7FnM";
 
-  var PEOPLE = [
-    { name: "Tony",       initials: "TO", color: "#b97d16" },
-    { name: "Noé",        initials: "NO", color: "#2f6f4e" },
-    { name: "Tony Stark", initials: "TS", color: "#a31621" },
-    { name: "Aldamir",    initials: "AL", color: "#33526e" }
-  ];
+  /* Los cuatro originales conservan su color; cualquier usuario nuevo
+     (la plataforma ya admite invitados) recibe un color estable derivado
+     de su nombre, para que su avatar se vea siempre igual. */
+  var KNOWN_COLORS = { "Tony":"#E61414", "Noé":"#2f6f4e", "Tony Stark":"#D99A2B", "Aldamir":"#33526e" };
+  var PALETTE = ["#7a4a8c","#2e6f8e","#8c5a2b","#4e7a2f","#8e2f4e","#2f5e8c","#6e5a1e","#3f7a6e"];
   function person(name){
-    for (var i=0;i<PEOPLE.length;i++) if (PEOPLE[i].name===name) return PEOPLE[i];
-    return { name: name || "Alguien", initials: (name||"?").slice(0,2).toUpperCase(), color: "#6b675e" };
+    name = name || "Alguien";
+    var initials = name.split(/\s+/).filter(Boolean).slice(0,2).map(function(w){ return w.charAt(0); }).join("").toUpperCase() || "?";
+    var color = KNOWN_COLORS[name];
+    if (!color){
+      var h=0;
+      for (var i=0;i<name.length;i++) h = (h*31 + name.charCodeAt(i)) >>> 0;
+      color = PALETTE[h % PALETTE.length];
+    }
+    return { name: name, initials: initials, color: color };
   }
+  var FOUNDERS = ["Tony", "Noé", "Tony Stark", "Aldamir"];
 
   var $ = function(id){ return document.getElementById(id); };
   function el(tag, cls, text){
@@ -673,7 +777,7 @@ Repo: https://github.com/TonyMoronyMuse/ColabMuse</div>
   function isUrl(s){ return typeof s==="string" && /^https?:\/\/\S+$/i.test(s.trim()); }
 
   var connEl=$("conn"), connText=$("connText"), presenceEl=$("presence"), countEl=$("count"),
-      chipsEl=$("chips"), messagesEl=$("messages"), stateBox=$("stateBox"),
+      messagesEl=$("messages"), stateBox=$("stateBox"),
       scrollEl=$("scroll"), form=$("form"), input=$("input"), sendBtn=$("sendBtn"), hint=$("hint"),
       projectSelect=$("projectSelect");
 
@@ -729,23 +833,52 @@ Repo: https://github.com/TonyMoronyMuse/ColabMuse</div>
     document.body.removeChild(ta);
   }
 
-  /* ---------- Selector de identidad ---------- */
-  PEOPLE.forEach(function(p){
-    var b=document.createElement("button");
-    b.type="button"; b.className="chip"; b.setAttribute("aria-pressed","false");
-    b.innerHTML='<span class="av" style="background:'+p.color+'">'+p.initials+'</span>'+p.name;
-    b.addEventListener("click", function(){ setMe(p.name); });
-    chipsEl.appendChild(b);
-  });
+  /* ---------- Usuarios propios (nombre + contraseña) ----------
+     Cada quien crea su usuario una vez. Firebase Auth trabaja con
+     correo y contraseña, así que el nombre se convierte en un correo
+     interno estable (nombre@colabmuse.local): la persona solo ve su
+     nombre y su contraseña, nunca un correo. El nombre visible y su
+     forma normalizada quedan en /profiles/{uid}, y /usernames/{forma}
+     reserva el nombre para que nadie más lo registre. */
+  var INVITE_URL = "https://tonymoronymuse.github.io/ColabMuseChat/chat-colabmuse.html?invitacion=1";
+  function normalizeName(raw){
+    return (raw||"").trim().toLowerCase()
+      .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+      .replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+  }
+  function emailForName(raw){ return normalizeName(raw)+"@colabmuse.local"; }
+
   var ownerSel=$("tfOwner");
-  PEOPLE.forEach(function(p){
-    var o=document.createElement("option"); o.value=p.name; o.textContent=p.name;
-    ownerSel.appendChild(o);
-  });
+  function setOwnerOptions(names){
+    var current=ownerSel.value;
+    var seen={}, list=[];
+    names.forEach(function(n){ if (n && !seen[n]){ seen[n]=true; list.push(n); } });
+    ownerSel.innerHTML="";
+    list.forEach(function(n){
+      var o=document.createElement("option"); o.value=n; o.textContent=n;
+      ownerSel.appendChild(o);
+    });
+    if (current && seen[current]) ownerSel.value=current;
+    else if (me && seen[me]) ownerSel.value=me;
+  }
+  setOwnerOptions(FOUNDERS);
+
+  function renderSessionBar(){
+    var box=$("sessionWho");
+    if (!box) return;
+    box.innerHTML="";
+    if (!me) return;
+    var p=person(me);
+    var av=document.createElement("span"); av.className="av"; av.style.background=p.color; av.textContent=p.initials;
+    var wrap=document.createElement("span");
+    wrap.appendChild(document.createTextNode(me));
+    var small=document.createElement("small"); small.textContent="Escribes como tú · con tu usuario";
+    wrap.appendChild(small);
+    box.appendChild(av); box.appendChild(wrap);
+  }
   function setMe(name){
     me=name;
-    var chips=chipsEl.querySelectorAll(".chip");
-    PEOPLE.forEach(function(p,i){ chips[i].setAttribute("aria-pressed", p.name===name ? "true":"false"); });
+    renderSessionBar();
     input.disabled=false; sendBtn.disabled=false;
     input.placeholder="Escribe como "+name+"…";
     hint.textContent="Escribes como "+name+" · Enter para enviar · Shift + Enter para un salto de línea";
@@ -755,8 +888,119 @@ Repo: https://github.com/TonyMoronyMuse/ColabMuse</div>
     stopTyping();
     renderTyping();
     saveToken();
-    input.focus();
   }
+  $("logoutBtn").addEventListener("click", function(){
+    stopTyping();
+    if (myPresence){ try{ myPresence.remove(); }catch(e){} }
+    firebase.auth().signOut().catch(function(){});
+  });
+  $("copyInviteBtn").addEventListener("click", function(){
+    var btn=this;
+    var done=function(){
+      var old=btn.textContent; btn.textContent="¡Enlace copiado!";
+      setTimeout(function(){ btn.textContent=old; }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(INVITE_URL).then(done, function(){ fallbackCopy(INVITE_URL); done(); });
+    } else { fallbackCopy(INVITE_URL); done(); }
+  });
+
+  /* ---------- Pantalla de acceso: entrar / crear usuario ---------- */
+  var isInvite = /[?&]invitacion=1/.test(location.search) || location.hash==="#invitar";
+  if (isInvite) $("inviteBanner").hidden=false;
+  function showAuthTab(register){
+    $("authTabLogin").setAttribute("aria-selected", register ? "false":"true");
+    $("authTabRegister").setAttribute("aria-selected", register ? "true":"false");
+    $("loginForm").hidden=register;
+    $("registerForm").hidden=!register;
+  }
+  $("authTabLogin").addEventListener("click", function(){ showAuthTab(false); });
+  $("authTabRegister").addEventListener("click", function(){ showAuthTab(true); });
+  if (isInvite) showAuthTab(true);
+  function authError(id, msg){
+    var e=$(id);
+    if (!e) return;
+    if (msg){ e.textContent=msg; e.classList.add("show"); }
+    else { e.textContent=""; e.classList.remove("show"); }
+  }
+  function authErrorText(err){
+    var code=err && err.code ? err.code : "";
+    if (code==="auth/operation-not-allowed") return "El acceso con contraseña aún no está activado en Firebase (Authentication → Sign-in method → Correo y contraseña). Avísale a Tony para que lo active y vuelve a intentar.";
+    if (code==="auth/invalid-credential" || code==="auth/wrong-password" || code==="auth/user-not-found") return "Ese nombre y contraseña no coinciden. Revisa que el nombre sea el mismo con el que creaste tu usuario.";
+    if (code==="auth/weak-password") return "La contraseña debe tener al menos 6 caracteres.";
+    if (code==="auth/network-request-failed") return "Sin conexión con Firebase. Revisa tu internet y reintenta.";
+    if (code==="auth/too-many-requests") return "Demasiados intentos seguidos. Espera un momento y vuelve a intentar.";
+    return "Algo salió mal ("+(code||"error desconocido")+"). Reintenta en un momento.";
+  }
+  function ensurePersistence(){
+    try{
+      var a=firebase.auth();
+      if (a.setPersistence && firebase.auth.Auth && firebase.auth.Auth.Persistence){
+        return a.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(function(){});
+      }
+    }catch(e){}
+    return Promise.resolve();
+  }
+  $("loginForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    if (typeof firebase==="undefined" || !db){ authError("loginErr","Todavía conectando con Firebase — espera un momento y reintenta."); return; }
+    authError("loginErr", null);
+    var name=$("liName").value.trim();
+    var pass=$("liPass").value;
+    if (!name){ authError("loginErr","Escribe tu nombre de usuario."); return; }
+    if (!pass){ authError("loginErr","Escribe tu contraseña."); return; }
+    var btn=$("loginBtn"); btn.disabled=true; btn.textContent="Entrando…";
+    ensurePersistence().then(function(){
+      return firebase.auth().signInWithEmailAndPassword(emailForName(name), pass);
+    }).then(function(){
+      btn.disabled=false; btn.textContent="Entrar";
+      $("liPass").value="";
+    }).catch(function(err){
+      btn.disabled=false; btn.textContent="Entrar";
+      authError("loginErr", authErrorText(err));
+    });
+  });
+  $("registerForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    if (typeof firebase==="undefined" || !db){ authError("registerErr","Todavía conectando con Firebase — espera un momento y reintenta."); return; }
+    authError("registerErr", null);
+    var name=$("rgName").value.trim();
+    var pass=$("rgPass").value;
+    var pass2=$("rgPass2").value;
+    if (name.length<2){ authError("registerErr","Escribe tu nombre (mínimo 2 caracteres)."); return; }
+    if (!normalizeName(name)){ authError("registerErr","Ese nombre no sirve como usuario: usa letras o números."); return; }
+    if (pass.length<6){ authError("registerErr","La contraseña debe tener al menos 6 caracteres."); return; }
+    if (pass!==pass2){ authError("registerErr","Las dos contraseñas no coinciden."); return; }
+    var btn=$("registerBtn"); btn.disabled=true; btn.textContent="Creando tu usuario…";
+    var uname=normalizeName(name);
+    /* Las reglas de la base solo dejan leer con sesión iniciada, así que
+       primero se crea la cuenta y luego se revisa si el nombre ya estaba
+       reservado; si lo estaba, la cuenta recién creada se borra. */
+    ensurePersistence().then(function(){
+      return firebase.auth().createUserWithEmailAndPassword(emailForName(name), pass);
+    }).then(function(cred){
+      var uidNew=cred.user.uid;
+      return db.ref("usernames/"+uname).once("value").then(function(s){
+        if (s.exists() && s.val()!==uidNew){
+          return cred.user.delete().catch(function(){}).then(function(){
+            throw { code:"name-taken" };
+          });
+        }
+        var profile={ name:name, username:uname, createdAt:firebase.database.ServerValue.TIMESTAMP };
+        return db.ref("profiles/"+uidNew).set(profile).then(function(){
+          return db.ref("usernames/"+uname).set(uidNew);
+        });
+      });
+    }).then(function(){
+      btn.disabled=false; btn.textContent="Crear mi usuario y entrar";
+      $("rgPass").value=""; $("rgPass2").value="";
+    }).catch(function(err){
+      btn.disabled=false; btn.textContent="Crear mi usuario y entrar";
+      if (err && err.code==="name-taken"){ authError("registerErr","Ese nombre ya tiene usuario. Si es el tuyo, entra con «Ya tengo usuario»; si no, elige otro nombre."); return; }
+      if (err && err.code==="auth/email-already-in-use"){ authError("registerErr","Ese nombre ya tiene usuario. Entra con «Ya tengo usuario» y tu contraseña."); return; }
+      authError("registerErr", authErrorText(err));
+    });
+  });
 
   /* ---------- Estado / errores ---------- */
   function showState(title, text, retry){
@@ -787,8 +1031,7 @@ Repo: https://github.com/TonyMoronyMuse/ColabMuse</div>
   }
   function requireIdentity(errId){
     if (me) { formError(errId, null); return true; }
-    formError(errId, "Primero elige quién escribe, en los botones de arriba.");
-    chipsEl.scrollIntoView({behavior:"smooth", block:"center"});
+    formError(errId, "Tu sesión se cerró. Vuelve a entrar con tu usuario.");
     return false;
   }
 
@@ -852,17 +1095,36 @@ Repo: https://github.com/TonyMoronyMuse/ColabMuse</div>
   }
 
   /* ---------- Presencia ---------- */
+  var prevOnline=null; // nombres en línea en la lectura anterior (para avisar entradas)
   function renderPresence(snap){
     var online={};
     snap.forEach(function(child){
       var v=child.val();
       if (v && v.author && v.online) online[v.author]=true;
     });
+    // Aviso de entrada: alguien que no estaba en línea acaba de aparecer.
+    if (prevOnline && historyLoaded){
+      Object.keys(online).forEach(function(n){
+        if (!prevOnline[n] && n!==me) showToast(n+" entró al chat", "Está en línea ahora mismo.");
+      });
+    }
+    prevOnline=online;
     presenceEl.innerHTML="";
-    PEOPLE.forEach(function(p){
+    var names=Object.keys(online).sort();
+    // Primero los que están en línea; luego, atenuados, los fundadores ausentes.
+    names.forEach(function(n){
       var s=document.createElement("span");
-      s.className="p"+(online[p.name]?" online":"");
-      s.innerHTML='<span class="pd"></span>'+p.name+(online[p.name]?" · en línea":"");
+      s.className="p online";
+      var d=document.createElement("span"); d.className="pd";
+      s.appendChild(d); s.appendChild(document.createTextNode(n+" · en línea"));
+      presenceEl.appendChild(s);
+    });
+    FOUNDERS.forEach(function(n){
+      if (online[n]) return;
+      var s=document.createElement("span");
+      s.className="p";
+      var d=document.createElement("span"); d.className="pd";
+      s.appendChild(d); s.appendChild(document.createTextNode(n));
       presenceEl.appendChild(s);
     });
   }
@@ -1111,17 +1373,21 @@ Repo: https://github.com/TonyMoronyMuse/ColabMuse</div>
     }).catch(function(){ return loadSdkFrom(idx+1); });
   }
 
-  /* Arranque vigilado: si algo se queda colgado (típico al abrir el archivo
-     descargado, donde el navegador limita el almacenamiento), la página lo
-     dice en vez de quedarse en "Conectando…" para siempre — y el botón
-     Reintentar vuelve a intentar la conexión aquí mismo, sin recargar. */
+  /* Arranque vigilado: si el SDK no carga, la pantalla de acceso lo dice
+     en vez de quedarse muda. Ya dentro, el botón Reintentar del chat
+     vuelve a intentar la conexión sin recargar la página. */
   var connOK=false, signedIn=false, bootFailed=false, watchdogTimer=null;
   var retryBootFn=null;
   function failBoot(title, text){
     if (bootFailed || signedIn) return;
     bootFailed=true;
     setConn("err","Sin conexión");
-    showState(title, text, true);
+    if (document.body.classList.contains("locked")){
+      authError("loginErr", title+": "+text);
+      authError("registerErr", title+": "+text);
+    } else {
+      showState(title, text, true);
+    }
   }
   function armWatchdog(){
     clearTimeout(watchdogTimer);
@@ -1130,12 +1396,6 @@ Repo: https://github.com/TonyMoronyMuse/ColabMuse</div>
       if (!sdkReady()){
         failBoot("No cargó Firebase",
           "El SDK de Firebase no se pudo descargar. Revisa tu conexión a internet y reintenta.");
-      } else if (!connOK){
-        failBoot("Sigue sin conectar con Firebase",
-          "La base de datos no respondió. Revisa que tengas internet y que ningún bloqueador o antivirus esté cortando la conexión con firebaseio.com, y reintenta.");
-      } else {
-        failBoot("La conexión entró, pero no el acceso",
-          "El inicio anónimo se quedó esperando. Toca Reintentar; si se repite, prueba en otro navegador.");
       }
     }, 30000);
   }
@@ -1166,21 +1426,71 @@ Repo: https://github.com/TonyMoronyMuse/ColabMuse</div>
         setConn("", signedIn ? "Reconectando…" : "Conectando…");
       }
     });
+    /* Sesión con usuario propio: Firebase Auth recuerda la sesión en el
+       dispositivo (persistencia local), así que al volver se entra
+       directo, como uno mismo. Sin sesión, se muestra la pantalla de
+       acceso y no se lee ni se escribe nada. */
     firebase.auth().onAuthStateChanged(function(user){
       if (user){
         signedIn=true;
         uid=user.uid;
         clearTimeout(watchdogTimer);
-        if (bootFailed){
-          bootFailed=false;
-          setConn(connOK ? "on" : "", connOK ? "En línea · mensajes al instante" : "Conectando…");
-          showState("Conectando con el chat…","En cuanto entre la conexión, los mensajes aparecen aquí al instante.", false);
-        }
-        writePresence();
-        startListening();
+        bootFailed=false;
+        loadProfileAndEnter(user);
+      } else {
+        signedIn=false;
+        uid=null; me=null;
+        document.body.classList.add("locked");
+        setConn("", "Sin sesión");
       }
     });
-    startAuth();
+  }
+  /* Lee /profiles/{uid}; si la cuenta existe pero el perfil no (registro
+     interrumpido a la mitad), lo reconstruye desde el correo interno. */
+  function loadProfileAndEnter(user){
+    db.ref("profiles/"+user.uid).once("value").then(function(snap){
+      var prof=snap.val();
+      if (prof && prof.name){
+        enterAs(prof.name);
+        return;
+      }
+      var email=user.email||"";
+      var uname=email.split("@")[0];
+      var guess=uname ? uname.replace(/-/g," ").replace(/\b\w/g, function(c){ return c.toUpperCase(); }) : "Usuario";
+      db.ref("profiles/"+user.uid).set({
+        name:guess, username:uname, createdAt:firebase.database.ServerValue.TIMESTAMP
+      }).catch(function(){}).then(function(){ enterAs(guess); });
+    }).catch(function(){
+      var email=user.email||"";
+      enterAs(email.split("@")[0] || "Usuario");
+    });
+  }
+  function enterAs(name){
+    document.body.classList.remove("locked");
+    setMe(name);
+    writePresence();
+    startListening();
+    maybeGreet();
+    input.focus();
+  }
+  /* Saludo al entrar: se publica un mensaje de saludo firmado por quien
+     entra, para que los demás se den cuenta de que llegó (les llega el
+     aviso en la página). Como mucho uno cada 30 minutos por persona,
+     para que recargar la página no inunde el chat de saludos. */
+  function maybeGreet(){
+    if (!db || !uid || !me) return;
+    var ref=db.ref("profiles/"+uid+"/lastGreetAt");
+    ref.once("value").then(function(snap){
+      var last=typeof snap.val()==="number" ? snap.val() : 0;
+      if (Date.now()-last < 30*60*1000) return;
+      ref.set(firebase.database.ServerValue.TIMESTAMP).catch(function(){});
+      db.ref("messages").push({
+        author: me,
+        text: "¡Hola a todos! Soy "+me+", acabo de entrar.",
+        kind: "saludo",
+        ts: firebase.database.ServerValue.TIMESTAMP
+      }).catch(function(){});
+    }).catch(function(){});
   }
   function bootFirebase(){
     armWatchdog();
@@ -1195,54 +1505,11 @@ Repo: https://github.com/TonyMoronyMuse/ColabMuse</div>
   }
   retryBootFn=function(){
     bootFailed=false;
-    signInAttempts=0; signInInFlight=false;
     setConn("","Conectando…");
     showState("Conectando con el chat…","En cuanto entre la conexión, los mensajes aparecen aquí al instante.", false);
-    if (appStarted){ armWatchdog(); startAuth(); }
+    if (appStarted){ armWatchdog(); }
     else bootFirebase();
   };
-
-  /* Sesión solo en memoria (Persistence.NONE): abrir la página como archivo
-     local (file://) o en navegadores que bloquean el almacenamiento hace que
-     el SDK se quede esperando al guardar la sesión y nunca termine de entrar.
-     La identidad se elige en cada visita, así que no hace falta guardarla.
-     Si el inicio anónimo falla, se reintenta solo un par de veces antes de
-     mostrar el error. */
-  var signInAttempts=0, signInInFlight=false;
-  function doSignIn(){
-    if (signInInFlight || signedIn) return;
-    signInInFlight=true;
-    signInAttempts++;
-    firebase.auth().signInAnonymously().then(function(){
-      signInInFlight=false;
-    }).catch(function(err){
-      signInInFlight=false;
-      if (signedIn) return;
-      if (signInAttempts<3){
-        setTimeout(doSignIn, 2000*signInAttempts);
-      } else {
-        failBoot("No se pudo entrar al chat",
-          "El inicio anónimo falló ("+(err && err.code ? err.code : "error desconocido")+"). "+
-          "Si el proyecto aún no tiene activado el acceso anónimo en Firebase, hay que activarlo en Authentication → Sign-in method.");
-      }
-    });
-  }
-  function startAuth(){
-    if (signedIn) return;
-    try{
-      var authObj=firebase.auth();
-      if (authObj.setPersistence && firebase.auth.Auth && firebase.auth.Auth.Persistence){
-        var persistDone=false;
-        var go=function(){ if (!persistDone){ persistDone=true; doSignIn(); } };
-        authObj.setPersistence(firebase.auth.Auth.Persistence.NONE).then(go, go);
-        setTimeout(go, 3500); /* si la persistencia se cuelga, entrar de todos modos */
-      } else {
-        doSignIn();
-      }
-    }catch(e){
-      doSignIn();
-    }
-  }
 
   bootFirebase();
 
@@ -1264,9 +1531,18 @@ Repo: https://github.com/TonyMoronyMuse/ColabMuse</div>
     setInterval(renderTyping, 2000); /* barre las entradas de "escribiendo" que vencen */
     initPush();
     setTimeout(function(){
-      if (total===0) showState("Todavía no hay mensajes","Este es el chat en tiempo real de los cuatro: Tony, Noé, Tony Stark y Aldamir. Elige quién escribe arriba y manda el primer mensaje. Las demás pestañas traen los proyectos, las tareas, las decisiones y las notas del hub.");
+      if (total===0) showState("Todavía no hay mensajes","Este es el chat en tiempo real de ColabMuse. Ya entraste con tu usuario, así que manda el primer mensaje: se firma con tu nombre. Las demás pestañas traen los proyectos, las tareas, las decisiones y las notas del hub.");
     }, 6000);
     db.ref("presence").on("value", renderPresence);
+    /* Usuarios registrados: alimentan el selector de responsable de tareas. */
+    db.ref("profiles").on("value", function(snap){
+      var names=FOUNDERS.slice();
+      snap.forEach(function(child){
+        var v=child.val();
+        if (v && v.name) names.push(v.name);
+      });
+      setOwnerOptions(names);
+    });
     db.ref("projects").on("value", renderProjects);
     db.ref("tasks").on("value", renderTasks);
     db.ref("decisions").on("value", renderDecisions);
