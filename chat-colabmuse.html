@@ -92,42 +92,56 @@
   button{font-family:inherit;cursor:pointer}
   a{color:var(--amber)}
 
+  /* ---------- Tamaño de texto (Configuración; se guarda por dispositivo) ---------- */
+  html.ts-small{font-size:87.5%}
+  html.ts-large{font-size:112.5%}
+  html.ts-xlarge{font-size:125%}
+
   /* ---------- Top bar ---------- */
   .topbar{
     flex:0 0 auto;background:var(--surface);border-bottom:1px solid var(--line);
-    padding:.65rem 1rem .6rem;
+    padding:.65rem 1rem .6rem;position:relative;z-index:70;
   }
   .topbar-row{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;max-width:860px;margin:0 auto;width:100%}
+  .burger{
+    border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
+    border-radius:10px;width:2.75rem;height:2.75rem;flex:0 0 auto;
+    font-size:1.25rem;line-height:1;display:grid;place-items:center;padding:0;
+  }
+  .burger[aria-expanded="true"]{background:var(--amber-soft);border-color:var(--amber)}
+  .current-tab{font-weight:800;font-size:1rem;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .conn{display:inline-flex;align-items:center;gap:.45rem;font-size:.8rem;font-weight:600;color:var(--ink-2)}
+  .conn #connText{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .conn .dot{width:9px;height:9px;border-radius:50%;background:var(--ink-3);flex:0 0 auto}
   .conn.on .dot{background:var(--ok)}
   .conn.err .dot{background:var(--danger)}
   .conn.err{color:var(--danger)}
   .topbar .spacer{flex:1}
   .count{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--ink-3)}
-  .presence{display:flex;gap:.35rem;flex-wrap:wrap}
-  .presence .p{
-    display:inline-flex;align-items:center;gap:.35rem;font-size:.72rem;font-weight:600;
-    color:var(--ink-2);background:var(--surface-2);border-radius:999px;padding:.28rem .55rem;min-height:1.75rem;
-  }
-  .presence .p .pd{width:7px;height:7px;border-radius:50%;background:var(--ink-3)}
-  .presence .p.online{color:var(--ink)}
-  .presence .p.online .pd{background:var(--ok)}
+  /* ---------- Usuarios en línea ---------- */
+  .online-list{display:flex;flex-direction:column;gap:.55rem}
+  .online-row{display:flex;align-items:center;gap:.7rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:.7rem .9rem}
+  .online-row .av{width:2.4rem;height:2.4rem;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;font-size:.8rem;flex:0 0 auto;overflow:hidden}
+  .online-row .av img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
+  .online-row .on-name{font-weight:800;font-size:.95rem}
+  .online-row .on-state{font-size:.8rem;color:var(--ink-2);font-weight:600}
+  .online-row .on-state.on{color:var(--ok)}
+  .online-row.off{opacity:.62}
+  .online-row .spacer{flex:1}
+  /* ---------- Configuración ---------- */
+  .seg{display:flex;flex-direction:column;gap:.45rem}
+  .seg label{display:flex;align-items:center;gap:.55rem;font-weight:700;font-size:.92rem;cursor:pointer}
+  .seg input[type="radio"]{width:1.1rem;height:1.1rem;accent-color:var(--amber-strong);flex:0 0 auto}
+  .cfg-profile-row{display:flex;align-items:center;gap:.6rem;margin-bottom:.9rem}
 
-  /* ---------- Sesión (usuario propio) ---------- */
-  .sessionbar{
-    flex:0 0 auto;background:var(--surface);border-bottom:1px solid var(--line);
-    padding:.55rem 1rem;
-  }
-  .sessionbar-inner{max-width:860px;margin:0 auto;width:100%;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
-  .sessionbar .who{display:inline-flex;align-items:center;gap:.55rem;font-size:.92rem;font-weight:700;min-width:0}
-  .sessionbar .who .av{
+  /* ---------- Perfil propio (arriba, junto al menú; y su vista previa en Configuración) ---------- */
+  .topbar .who,.cfg-profile-row .who{display:inline-flex;align-items:center;gap:.55rem;font-size:.92rem;font-weight:700;min-width:0;text-align:left}
+  .topbar .who .av,.cfg-profile-row .who .av{
     width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;
     font-size:.72rem;font-weight:800;color:#fff;flex:0 0 auto;letter-spacing:.02em;overflow:hidden;padding:0;
   }
-  .sessionbar .who .av img,.msg .av img,.profile-big-av img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
-  .sessionbar .who small{display:block;font-size:.72rem;font-weight:600;color:var(--ink-2)}
-  .sessionbar .spacer{flex:1}
+  .topbar .who .av img,.cfg-profile-row .who .av img,.msg .av img,.profile-big-av img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
+  .topbar .who small,.cfg-profile-row .who small{display:block;font-size:.72rem;font-weight:600;color:var(--ink-2)}
   .mini-btn{
     border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
     border-radius:999px;padding:.35rem .8rem;font-size:.8rem;font-weight:700;min-height:2.1rem;
@@ -138,7 +152,7 @@
   .topbar{border-top:3px solid var(--amber-strong)}
 
   /* ---------- Pantalla de acceso / registro ---------- */
-  body.locked .topbar,body.locked .sessionbar,body.locked .tabs,body.locked .view{display:none}
+  body.locked .topbar,body.locked .view{display:none}
   body:not(.locked) .authgate{display:none}
   .authgate{
     flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;
@@ -174,7 +188,7 @@
   .accept-row{display:flex;gap:.6rem;align-items:flex-start;margin:0 0 .9rem;cursor:pointer}
   .accept-row input[type="checkbox"]{width:1.15rem;height:1.15rem;margin-top:.15rem;flex:0 0 auto;accent-color:var(--amber-strong);cursor:pointer}
   .accept-row span{font-size:.88rem;line-height:1.5;font-weight:600}
-  body.rules-locked .topbar,body.rules-locked .sessionbar,body.rules-locked .tabs,body.rules-locked .view{display:none}
+  body.rules-locked .topbar,body.rules-locked .view{display:none}
   body:not(.rules-locked) .rulesgate{display:none}
   .rulesgate{
     flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;
@@ -182,21 +196,23 @@
   }
   .rulesgate .auth-card{max-width:560px}
   .rulesgate .rules-box{max-height:320px}
-  /* ---------- Tabs ---------- */
+  /* ---------- Menú hamburguesa (secciones) ---------- */
   .tabs{
-    flex:0 0 auto;background:var(--surface);border-bottom:1px solid var(--line);
-    padding:0 1rem;
+    position:absolute;top:100%;left:0;right:0;z-index:70;
+    background:var(--surface);border-bottom:1px solid var(--line);
+    padding:.45rem .8rem .6rem;box-shadow:0 14px 30px rgba(0,0,0,.18);
   }
+  .tabs[hidden]{display:none}
   .tabs-inner{
-    max-width:860px;margin:0 auto;width:100%;display:flex;gap:.15rem;flex-wrap:wrap;
+    max-width:860px;margin:0 auto;width:100%;display:flex;flex-direction:column;gap:.1rem;
   }
   .tab{
-    border:0;background:transparent;color:var(--ink-2);font-weight:700;font-size:.88rem;
-    padding:.6rem .65rem;min-height:2.75rem;border-bottom:3px solid transparent;
-    display:inline-flex;align-items:center;gap:.4rem;
+    border:0;background:transparent;color:var(--ink-2);font-weight:700;font-size:.92rem;
+    padding:.65rem .7rem;min-height:2.75rem;border-radius:10px;
+    display:flex;align-items:center;gap:.5rem;text-align:left;width:100%;
   }
-  .tab:hover{color:var(--ink)}
-  .tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--amber-strong)}
+  .tab:hover{background:var(--surface-2);color:var(--ink)}
+  .tab[aria-selected="true"]{color:var(--ink);background:var(--amber-soft)}
   .tab .badge{
     font-family:"IBM Plex Mono",monospace;font-size:.68rem;font-weight:500;
     background:var(--surface-2);color:var(--ink-2);border-radius:999px;padding:.1rem .45rem;min-height:0;
@@ -370,7 +386,6 @@
   @media (max-width:560px){
     .msg{max-width:94%}
     .count{display:none}
-    .tab{font-size:.82rem;padding:.55rem .45rem}
   }
   /* ---------- Perfil: foto + color único ---------- */
   .profile-overlay{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.52);display:flex;align-items:flex-end;justify-content:center;padding:0}
@@ -406,6 +421,15 @@
     @keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
   }
 </style>
+<script>
+/* Tamaño de texto guardado: se aplica antes del primer pintado para no parpadear. */
+try{
+  var _ts=localStorage.getItem("colabmuse-text-size");
+  if (_ts==="small") document.documentElement.classList.add("ts-small");
+  else if (_ts==="large") document.documentElement.classList.add("ts-large");
+  else if (_ts==="xlarge") document.documentElement.classList.add("ts-xlarge");
+}catch(e){}
+</script>
 </head>
 <body class="locked">
 
@@ -477,33 +501,25 @@
 
 <header class="topbar">
   <div class="topbar-row">
-    <span class="conn" id="conn"><span class="dot"></span><span id="connText">Conectando…</span></span>
+    <button class="burger" id="burgerBtn" type="button" aria-label="Abrir menú de secciones" aria-expanded="false" aria-controls="tabsNav">☰</button>
+    <span class="current-tab" id="currentTabLabel">Chat</span>
     <span class="spacer"></span>
-    <span class="presence" id="presence" aria-label="Participantes en línea"></span>
-    <span class="count" id="count"></span>
-    <button class="notify-btn" id="notifyBtn" type="button" hidden>Activar avisos</button>
-  </div>
-</header>
-
-<section class="sessionbar" aria-label="Tu sesión">
-  <div class="sessionbar-inner">
     <span class="who" id="sessionWho"></span>
-    <span class="spacer"></span>
-    <button class="mini-btn amber" type="button" id="editProfileBtn">Mi perfil · foto y color</button>
-    <button class="mini-btn" type="button" id="logoutBtn">Salir</button>
+    <span class="conn" id="conn" title="Estado de la conexión"><span class="dot"></span><span id="connText">Conectando…</span></span>
   </div>
-</section>
-
-<nav class="tabs" aria-label="Secciones de la plataforma">
-  <div class="tabs-inner" role="tablist">
-    <button class="tab" role="tab" id="tabbtn-chat" aria-selected="true" data-tab="chat">Chat</button>
-    <button class="tab" role="tab" id="tabbtn-proyectos" aria-selected="false" data-tab="proyectos">Proyectos <span class="badge" id="badge-proyectos" hidden></span></button>
-    <button class="tab" role="tab" id="tabbtn-tareas" aria-selected="false" data-tab="tareas">Tareas <span class="badge" id="badge-tareas" hidden></span></button>
-    <button class="tab" role="tab" id="tabbtn-decisiones" aria-selected="false" data-tab="decisiones">Decisiones <span class="badge" id="badge-decisiones" hidden></span></button>
-    <button class="tab" role="tab" id="tabbtn-notas" aria-selected="false" data-tab="notas">Notas y enlaces <span class="badge" id="badge-notas" hidden></span></button>
-    <button class="tab" role="tab" id="tabbtn-reglas" aria-selected="false" data-tab="reglas">Reglas</button>
-  </div>
-</nav>
+  <nav class="tabs" id="tabsNav" aria-label="Secciones de la plataforma" hidden>
+    <div class="tabs-inner" role="tablist">
+      <button class="tab" role="tab" id="tabbtn-chat" aria-selected="true" data-tab="chat">Chat</button>
+      <button class="tab" role="tab" id="tabbtn-proyectos" aria-selected="false" data-tab="proyectos">Proyectos <span class="badge" id="badge-proyectos" hidden></span></button>
+      <button class="tab" role="tab" id="tabbtn-tareas" aria-selected="false" data-tab="tareas">Tareas <span class="badge" id="badge-tareas" hidden></span></button>
+      <button class="tab" role="tab" id="tabbtn-decisiones" aria-selected="false" data-tab="decisiones">Decisiones <span class="badge" id="badge-decisiones" hidden></span></button>
+      <button class="tab" role="tab" id="tabbtn-notas" aria-selected="false" data-tab="notas">Notas y enlaces <span class="badge" id="badge-notas" hidden></span></button>
+      <button class="tab" role="tab" id="tabbtn-reglas" aria-selected="false" data-tab="reglas">Reglas</button>
+      <button class="tab" role="tab" id="tabbtn-enlinea" aria-selected="false" data-tab="enlinea">Usuarios en línea <span class="badge" id="badge-enlinea" hidden></span></button>
+      <button class="tab" role="tab" id="tabbtn-config" aria-selected="false" data-tab="config">Configuración</button>
+    </div>
+  </nav>
+</header>
 
 <main class="view">
 
@@ -742,6 +758,54 @@ Y una más: si se te dio una instrucción en esta plataforma, lo que tengas que 
 
 Ah, y al entrar la plataforma te va a pedir leer y aceptar estas reglas: acéptalas, porque nos rigen a los cuatro por igual.</div>
         <button class="btn ghost" type="button" data-copy="noeText">Copiar mensaje</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ USUARIOS EN LÍNEA ============ -->
+  <section class="panel" id="panel-enlinea" role="tabpanel" aria-labelledby="tabbtn-enlinea">
+    <div class="panel-inner">
+      <div class="panel-head">
+        <h2>Usuarios en línea</h2>
+        <p>Quién está conectado ahora mismo en el chat. Los fundadores ausentes aparecen atenuados.</p>
+      </div>
+      <div class="online-list" id="onlineList"></div>
+      <p class="count" id="count" style="margin-top:1rem"></p>
+    </div>
+  </section>
+
+  <!-- ============ CONFIGURACIÓN ============ -->
+  <section class="panel" id="panel-config" role="tabpanel" aria-labelledby="tabbtn-config">
+    <div class="panel-inner">
+      <div class="panel-head">
+        <h2>Configuración</h2>
+        <p>Tu perfil, tu color, tu foto y cómo se ve el texto en este dispositivo.</p>
+      </div>
+      <div class="form-card">
+        <h3>Mi perfil</h3>
+        <p class="fsub">Tu foto se ve en el círculo junto a cada mensaje tuyo; tu color es el fondo de tus burbujas y el color de toda la app en tu vista.</p>
+        <div class="cfg-profile-row"><span class="who" id="configWho"></span></div>
+        <button class="btn" type="button" id="editProfileBtn">Cambiar foto y color</button>
+      </div>
+      <div class="form-card">
+        <h3>Tamaño del texto</h3>
+        <p class="fsub">Se guarda solo en este dispositivo y se aplica a toda la app.</p>
+        <div class="seg" role="radiogroup" aria-label="Tamaño del texto">
+          <label><input type="radio" name="textSize" value="small" /> Pequeño</label>
+          <label><input type="radio" name="textSize" value="normal" checked /> Normal</label>
+          <label><input type="radio" name="textSize" value="large" /> Grande</label>
+          <label><input type="radio" name="textSize" value="xlarge" /> Muy grande</label>
+        </div>
+      </div>
+      <div class="form-card">
+        <h3>Avisos</h3>
+        <p class="fsub">Activa los avisos para enterarte de los mensajes nuevos aunque no tengas el chat abierto. Si el botón no aparece, tu navegador ya los tiene activados o bloqueados.</p>
+        <button class="notify-btn" id="notifyBtn" type="button" hidden>Activar avisos</button>
+      </div>
+      <div class="form-card">
+        <h3>Sesión</h3>
+        <p class="fsub">Cierra tu sesión en este dispositivo. Para volver a entrar necesitarás tu nombre y contraseña.</p>
+        <button class="btn ghost" type="button" id="logoutBtn">Salir de mi cuenta</button>
       </div>
     </div>
   </section>
@@ -1107,7 +1171,7 @@ Ah, y al entrar la plataforma te va a pedir leer y aceptar estas reglas: acépta
   renderRulesInto(document.getElementById("registerRulesBox"));
   renderRulesInto(document.getElementById("gateRulesBox"));
 
-  var connEl=$("conn"), connText=$("connText"), presenceEl=$("presence"), countEl=$("count"),
+  var connEl=$("conn"), connText=$("connText"), countEl=$("count"),
       messagesEl=$("messages"), stateBox=$("stateBox"),
       scrollEl=$("scroll"), form=$("form"), input=$("input"), sendBtn=$("sendBtn"), hint=$("hint"),
       projectSelect=$("projectSelect");
@@ -1123,16 +1187,42 @@ Ah, y al entrar la plataforma te va a pedir leer y aceptar estas reglas: acépta
   var swReg = null;          // registro del service worker (PWA + push)
   var fcmToken = null;       // token FCM de este dispositivo, si se obtuvo
 
-  /* ---------- Pestañas ---------- */
+  /* ---------- Pestañas dentro del menú hamburguesa ---------- */
   var tabBtns = document.querySelectorAll(".tab");
+  var TAB_LABELS = { chat:"Chat", proyectos:"Proyectos", tareas:"Tareas", decisiones:"Decisiones", notas:"Notas y enlaces", reglas:"Reglas", enlinea:"Usuarios en línea", config:"Configuración" };
+  function closeMenu(){
+    var nav=$("tabsNav"), burger=$("burgerBtn");
+    if (nav) nav.hidden=true;
+    if (burger) burger.setAttribute("aria-expanded","false");
+  }
   function showTab(name){
     tabBtns.forEach(function(b){ b.setAttribute("aria-selected", b.getAttribute("data-tab")===name ? "true":"false"); });
     var panels=document.querySelectorAll(".panel");
     panels.forEach(function(p){ p.classList.toggle("active", p.id==="panel-"+name); });
+    var label=$("currentTabLabel");
+    if (label) label.textContent=TAB_LABELS[name]||name;
+    closeMenu();
     if (name==="chat") scrollEl.scrollTop = scrollEl.scrollHeight;
+    if (name==="enlinea") renderOnlineList();
   }
   tabBtns.forEach(function(b){
     b.addEventListener("click", function(){ showTab(b.getAttribute("data-tab")); });
+  });
+  var burgerBtn=$("burgerBtn");
+  if (burgerBtn) burgerBtn.addEventListener("click", function(e){
+    e.stopPropagation();
+    var nav=$("tabsNav"); if (!nav) return;
+    var open=nav.hidden;
+    nav.hidden=!open;
+    burgerBtn.setAttribute("aria-expanded", open ? "true":"false");
+  });
+  document.addEventListener("click", function(e){
+    var nav=$("tabsNav"); if (!nav || nav.hidden) return;
+    if (e.target.closest && (e.target.closest("#tabsNav") || e.target.closest("#burgerBtn"))) return;
+    closeMenu();
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key==="Escape") closeMenu();
   });
   function setBadge(id, n){
     var b=$(id);
@@ -1192,18 +1282,24 @@ Ah, y al entrar la plataforma te va a pedir leer y aceptar estas reglas: acépta
   }
   setOwnerOptions(FOUNDERS);
 
-  function renderSessionBar(){
-    var box=$("sessionWho");
-    if (!box) return;
-    box.innerHTML="";
-    if (!me) return;
+  function buildWhoContent(){
+    var frag=document.createDocumentFragment();
+    if (!me) return frag;
     var p=person(me);
     var av=document.createElement("span"); av.className="av"; fillAvatar(av,p);
     var wrap=document.createElement("span");
     wrap.appendChild(document.createTextNode(me));
-    var small=document.createElement("small"); small.textContent="Escribes como tú · toca «Mi perfil» para tu foto y color";
+    var small=document.createElement("small"); small.textContent="Tu foto y color se cambian en Configuración";
     wrap.appendChild(small);
-    box.appendChild(av); box.appendChild(wrap);
+    frag.appendChild(av); frag.appendChild(wrap);
+    return frag;
+  }
+  function renderSessionBar(){
+    var box=$("sessionWho");
+    if (box){ box.innerHTML=""; box.appendChild(buildWhoContent()); }
+    // La misma vista previa vive en la pestaña Configuración.
+    var cfg=$("configWho");
+    if (cfg){ cfg.innerHTML=""; cfg.appendChild(buildWhoContent()); }
   }
   function refreshAllAvatars(){
     renderSessionBar();
@@ -1434,6 +1530,32 @@ Ah, y al entrar la plataforma te va a pedir leer y aceptar estas reglas: acépta
 
   /* ---------- Presencia ---------- */
   var prevOnline=null; // nombres en línea en la lectura anterior (para avisar entradas)
+  var lastOnlineMap={}, lastTypingMap={};
+  /* Lista de la pestaña "Usuarios en línea": avatar, nombre y estado.
+     Sin argumentos reutiliza la última lectura de presencia. */
+  function renderOnlineList(online, typing){
+    var list=$("onlineList"); if (!list) return;
+    online=online||lastOnlineMap; typing=typing||lastTypingMap;
+    list.innerHTML="";
+    function row(name, isOnline, isTyping){
+      var r=document.createElement("div"); r.className="online-row"+(isOnline?"":" off");
+      var av=document.createElement("span"); av.className="av"; fillAvatar(av, person(name));
+      var wrap=document.createElement("span");
+      var nm=document.createElement("div"); nm.className="on-name"; nm.textContent=name;
+      var st=document.createElement("div"); st.className="on-state"+(isOnline?" on":"");
+      st.textContent=isOnline ? (isTyping ? "En línea · escribiendo…" : "En línea") : "Sin conexión";
+      wrap.appendChild(nm); wrap.appendChild(st);
+      r.appendChild(av); r.appendChild(wrap);
+      return r;
+    }
+    Object.keys(online).sort().forEach(function(n){ list.appendChild(row(n, true, !!typing[n])); });
+    // Luego, atenuados, los fundadores ausentes.
+    FOUNDERS.forEach(function(n){
+      if (online[n]) return;
+      list.appendChild(row(n, false, false));
+    });
+    if (!list.children.length) list.appendChild(document.createTextNode("Nadie en línea todavía."));
+  }
   function renderPresence(snap){
     var online={}, typing={};
     snap.forEach(function(child){
@@ -1458,24 +1580,9 @@ Ah, y al entrar la plataforma te va a pedir leer y aceptar estas reglas: acépta
       });
     }
     prevOnline=online;
-    presenceEl.innerHTML="";
-    var names=Object.keys(online).sort();
-    // Primero los que están en línea; luego, atenuados, los fundadores ausentes.
-    names.forEach(function(n){
-      var s=document.createElement("span");
-      s.className="p online";
-      var d=document.createElement("span"); d.className="pd";
-      s.appendChild(d); s.appendChild(document.createTextNode(n+" · en línea"));
-      presenceEl.appendChild(s);
-    });
-    FOUNDERS.forEach(function(n){
-      if (online[n]) return;
-      var s=document.createElement("span");
-      s.className="p";
-      var d=document.createElement("span"); d.className="pd";
-      s.appendChild(d); s.appendChild(document.createTextNode(n));
-      presenceEl.appendChild(s);
-    });
+    lastOnlineMap=online; lastTypingMap=typing;
+    renderOnlineList(online, typing);
+    setBadge("badge-enlinea", Object.keys(online).length);
   }
   function writePresence(){
     if (!db || !uid || !me) return;
@@ -2049,6 +2156,31 @@ Ah, y al entrar la plataforma te va a pedir leer y aceptar estas reglas: acépta
       token: fcmToken, author: me || "", ts: firebase.database.ServerValue.TIMESTAMP
     }).catch(function(){});
   }
+
+  /* ---------- Tamaño de texto (Configuración; por dispositivo) ---------- */
+  var TEXT_SIZE_CLASSES={ small:"ts-small", normal:"", large:"ts-large", xlarge:"ts-xlarge" };
+  function applyTextSize(v){
+    if (!TEXT_SIZE_CLASSES.hasOwnProperty(v)) v="normal";
+    var root=document.documentElement;
+    root.classList.remove("ts-small","ts-large","ts-xlarge");
+    if (TEXT_SIZE_CLASSES[v]) root.classList.add(TEXT_SIZE_CLASSES[v]);
+    try{ localStorage.setItem("colabmuse-text-size", v); }catch(e){}
+    document.querySelectorAll('input[name="textSize"]').forEach(function(r){ r.checked=(r.value===v); });
+  }
+  function readTextSize(){
+    try{
+      var v=localStorage.getItem("colabmuse-text-size");
+      if (v && TEXT_SIZE_CLASSES.hasOwnProperty(v)) return v;
+    }catch(e){}
+    return "normal";
+  }
+  applyTextSize(readTextSize());
+  document.querySelectorAll('input[name="textSize"]').forEach(function(r){
+    r.addEventListener("change", function(){
+      applyTextSize(r.value);
+      showToast("Tamaño de texto actualizado", "Se guarda solo en este dispositivo.");
+    });
+  });
 
   /* ---------- Editor de perfil: foto + color único ---------- */
   var draftColor=null, draftPhoto=null, draftPhotoTouched=false;
