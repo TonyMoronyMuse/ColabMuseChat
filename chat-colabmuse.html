@@ -364,6 +364,7 @@
   .send:disabled{opacity:.45;cursor:not-allowed}
   .send svg{width:1.25rem;height:1.25rem}
   .hint{margin:.45rem 0 0;font-size:.75rem;color:var(--ink-3)}
+  .version-note{margin:.3rem 0 0;font-size:.75rem;color:var(--ink-3)}
   .typing{margin:0 0 .45rem;font-size:.82rem;color:var(--ink-2);font-style:italic}
 
   /* ---------- Avisos: botón, toast ---------- */
@@ -549,6 +550,9 @@ try{
           </button>
         </form>
         <p class="hint" id="hint">Enter para enviar · Shift + Enter para un salto de línea · Pega un enlace (Drive, Dropbox…) y queda clicable: un toque lo abre o descarga el archivo</p>
+        <!-- Actualizar esta fecha/hora en cada publicación: es la marca que
+             permite saber de un vistazo si la página cargada es la última. -->
+        <p class="version-note" id="versionNote">Versión de la página: publicada el 3 de diciembre de 2026, 19:25 hrs. Si no es la última, recarga la página.</p>
       </div>
     </footer>
   </section>
@@ -2117,8 +2121,9 @@ Ah, y al entrar la plataforma te va a pedir leer y aceptar estas reglas: acépta
      Solo se llama para mensajes posteriores a la carga (historyLoaded) y
      nunca para los del propio usuario — esa guarda vive en addMessage y se
      repite aquí por seguridad. El envío es fire-and-forget, con el formato
-     de siempre: título = autor y cuerpo = vista previa de ~120 caracteres
-     con "…" si se recorta (o el aviso genérico si el mensaje viene vacío);
+     de siempre: título = autor, cuerpo = vista previa de ~120 caracteres
+     con "…" si se recorta (o el aviso genérico si el mensaje viene vacío)
+     y el encabezado Icon con el logo de la app (icon-512.png en GitHub Pages);
      si ntfy no responde, no se bloquea ni se muestra ningún error. */
   function publishNtfyForIncoming(id, m){
     if (!db || !id || !m || !m.author || m.author===me) return;
@@ -2135,7 +2140,7 @@ Ah, y al entrar la plataforma te va a pedir leer y aceptar estas reglas: acépta
           var raw=m.text==null ? "" : String(m.text);
           var preview=raw.length>120 ? raw.slice(0,120)+"…" : raw;
           if (!preview) preview="Hay un mensaje nuevo en ColabMuse";
-          fetch("https://ntfy.sh/colabmuse",{ method:"POST", body:preview, headers:{ "Title": m.author } }).catch(function(){});
+          fetch("https://ntfy.sh/colabmuse",{ method:"POST", body:preview, headers:{ "Title": m.author, "Icon": "https://tonymoronymuse.github.io/ColabMuseChat/assets/icon-512.png" } }).catch(function(){});
         }catch(e){}
       });
     }catch(e){}
