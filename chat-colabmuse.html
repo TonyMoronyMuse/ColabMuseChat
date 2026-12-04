@@ -552,7 +552,7 @@ try{
         <p class="hint" id="hint">Enter para enviar · Shift + Enter para un salto de línea · Pega un enlace (Drive, Dropbox…) y queda clicable: un toque lo abre o descarga el archivo</p>
         <!-- Subir este número de versión en cada publicación: es la marca que
              permite saber de un vistazo si la página cargada es la última. -->
-        <p class="version-note" id="versionNote">Versión 2.8. Si no es la última, recarga la página.</p>
+        <p class="version-note" id="versionNote">Versión 2.9. Si no es la última, recarga la página.</p>
       </div>
     </footer>
   </section>
@@ -801,7 +801,7 @@ Ah, y al entrar la plataforma te va a pedir leer y aceptar estas reglas: acépta
           <label><input type="radio" name="textSize" value="xlarge" /> Muy grande</label>
         </div>
       </div>
-      <div class="form-card">
+      <div class="form-card" id="pushCard">
         <h3>Avisos</h3>
         <p class="fsub">Activa los avisos para enterarte de los mensajes nuevos aunque no tengas el chat abierto. Si el botón no aparece, tu navegador ya los tiene activados o bloqueados.</p>
         <button class="notify-btn" id="notifyBtn" type="button" hidden>Activar avisos</button>
@@ -2197,6 +2197,14 @@ Ah, y al entrar la plataforma te va a pedir leer y aceptar estas reglas: acépta
   }
   var pushStarted=false;
   function initPush(){
+    /* En la app (WebView) los avisos llegan solo por ntfy: el botón
+       "Activar avisos" de Firebase no funciona ahí y el navegador dice
+       que no permite notificaciones, así que se oculta esa tarjeta. */
+    if (/\bwv\b/.test(navigator.userAgent || "")) {
+      var pc = document.getElementById("pushCard");
+      if (pc) pc.style.display = "none";
+      return;
+    }
     if (pushStarted) return; pushStarted=true;
     if (!("serviceWorker" in navigator) || !("Notification" in window)) return;
     registerServiceWorker().then(function(reg){
