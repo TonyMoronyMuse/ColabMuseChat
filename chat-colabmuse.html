@@ -2385,7 +2385,11 @@ Ah, y al entrar la plataforma te va a pedir leer y aceptar estas reglas: acépta
     db.ref("messages").push(payload).then(function(){
       clearTimeout(typingTimer); setTyping(false);
       input.value=""; autosize(); sendBtn.disabled=false; input.focus();
-      try{ fetch("https://ntfy.sh/colabmuse",{ method:"POST", body:"Hay un mensaje nuevo en ColabMuse", headers:{ "Title":"ColabMuse" } }).catch(function(){}); }catch(e){}
+      try{
+        var preview=text.length>120 ? text.slice(0,120)+"…" : text;
+        if (!preview) preview="Hay un mensaje nuevo en ColabMuse";
+        fetch("https://ntfy.sh/colabmuse",{ method:"POST", body:preview, headers:{ "Title": me } }).catch(function(){});
+      }catch(e){}
     }).catch(function(err){
       sendBtn.disabled=false;
       setConn("err","No se pudo enviar");
