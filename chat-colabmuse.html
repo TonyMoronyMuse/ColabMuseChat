@@ -552,7 +552,7 @@ try{
         <p class="hint" id="hint">Enter para enviar · Shift + Enter para un salto de línea · Pega un enlace (Drive, Dropbox…) y queda clicable: un toque lo abre o descarga el archivo</p>
         <!-- Actualizar esta fecha/hora en cada publicación: es la marca que
              permite saber de un vistazo si la página cargada es la última. -->
-        <p class="version-note" id="versionNote">Versión de la página: publicada el 3 de diciembre de 2026, 19:25 hrs. Si no es la última, recarga la página.</p>
+        <p class="version-note" id="versionNote">Versión de la página: publicada el 3 de diciembre de 2026, 19:33 hrs. Si no es la última, recarga la página.</p>
       </div>
     </footer>
   </section>
@@ -2140,7 +2140,7 @@ Ah, y al entrar la plataforma te va a pedir leer y aceptar estas reglas: acépta
           var raw=m.text==null ? "" : String(m.text);
           var preview=raw.length>120 ? raw.slice(0,120)+"…" : raw;
           if (!preview) preview="Hay un mensaje nuevo en ColabMuse";
-          fetch("https://ntfy.sh/colabmuse",{ method:"POST", body:preview, headers:{ "Title": m.author, "Icon": "https://tonymoronymuse.github.io/ColabMuseChat/assets/icon-512.png" } }).catch(function(){});
+          fetch("https://ntfy.sh/colabmuse",{ method:"POST", body:preview, headers:{ "Title": m.author, "Icon": "https://tonymoronymuse.github.io/ColabMuseChat/icon-512.png" } }).catch(function(){});
         }catch(e){}
       });
     }catch(e){}
