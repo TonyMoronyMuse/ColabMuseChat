@@ -365,6 +365,11 @@
   .send svg{width:1.25rem;height:1.25rem}
   .hint{margin:.45rem 0 0;font-size:.75rem;color:var(--ink-3)}
   .version-note{margin:.3rem 0 0;font-size:.75rem;color:var(--ink-3)}
+  .ntfy-topic{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:.55rem 0;padding:.55rem .7rem;border:1px solid var(--line);border-radius:10px}
+  .ntfy-topic .ntfy-name{font-weight:800}
+  .ntfy-topic code{font-family:'IBM Plex Mono',monospace;font-size:.85rem;background:var(--surface-2);padding:.2rem .5rem;border-radius:8px}
+  .ntfy-topic .ntfy-mine{font-size:.75rem;color:var(--ink-3)}
+  .ntfy-topic .btn{padding:.4rem .9rem;font-size:.85rem}
   .typing{margin:0 0 .45rem;font-size:.82rem;color:var(--ink-2);font-style:italic}
 
   /* ---------- Avisos: botón, toast ---------- */
@@ -552,7 +557,7 @@ try{
         <p class="hint" id="hint">Enter para enviar · Shift + Enter para un salto de línea · Pega un enlace (Drive, Dropbox…) y queda clicable: un toque lo abre o descarga el archivo</p>
         <!-- Subir este número de versión en cada publicación: es la marca que
              permite saber de un vistazo si la página cargada es la última. -->
-        <p class="version-note" id="versionNote">Versión 2.6. Si no es la última, recarga la página.</p>
+        <p class="version-note" id="versionNote">Versión 2.7. Si no es la última, recarga la página.</p>
       </div>
     </footer>
   </section>
@@ -808,9 +813,9 @@ Ah, y al entrar la plataforma te va a pedir leer y aceptar estas reglas: acépta
       </div>
       <div class="form-card">
         <h3>Avisos por ntfy</h3>
-        <p class="fsub">Los avisos de mensajes nuevos llegan por la app de ntfy: son instantáneos y no cuestan nada. Cada vez que alguien escribe en el chat, se publica un aviso genérico en el tema <strong>colabmuse</strong> — sin el texto del mensaje ni quién lo mandó. Suscríbete al tema en la app de ntfy (o en la web) y te llega el aviso al momento, aunque no tengas el chat abierto.</p>
-        <p class="fsub" style="margin-bottom:.9rem">Tema: <code style="font-family:'IBM Plex Mono',monospace;font-size:.9rem;background:var(--surface-2);padding:.25rem .55rem;border-radius:8px">colabmuse</code></p>
-        <a class="btn" href="https://ntfy.sh/colabmuse" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">Suscribirme en ntfy</a>
+        <p class="fsub">Los avisos de mensajes nuevos llegan por la app de ntfy: son instantáneos y no cuestan nada. Cada persona tiene su propio tema: cuando alguien escribe, el aviso se publica en SU tema, con quién escribió, una vista previa del mensaje y el logo de la app.</p>
+        <p class="fsub">Suscríbete en la app de ntfy (o en la web) a los temas de LOS DEMÁS — no al tuyo, porque ahí van tus mensajes y te avisarías a ti mismo. Si estabas suscrito al tema general <strong>colabmuse</strong>, date de baja: ya no se publica nada ahí.</p>
+        <div id="ntfyTopics"><p class="fsub">Cargando temas…</p></div>
       </div>
       <div class="form-card">
         <h3>Sesión</h3>
@@ -2003,6 +2008,7 @@ Ah, y al entrar la plataforma te va a pedir leer y aceptar estas reglas: acépta
   function enterAs(name){
     document.body.classList.remove("locked");
     setMe(name);
+    renderNtfyTopics();
     writePresence();
     startListening();
     input.focus();
@@ -2065,6 +2071,7 @@ Ah, y al entrar la plataforma te va a pedir leer y aceptar estas reglas: acépta
       });
       setOwnerOptions(names);
       refreshAllAvatars();
+      renderNtfyTopics();
       // Si el editor está abierto, refresca bloqueos de color en vivo
       if (!$("profileOverlay").hidden) buildColorGrid();
     });
@@ -2106,6 +2113,36 @@ Ah, y al entrar la plataforma te va a pedir leer y aceptar estas reglas: acépta
     }
   }
 
+  /* ---------- Temas ntfy por persona ----------
+     Cada persona tiene su propio tema colabmuse-<usuario> (del nombre, sin
+     acentos y en minúsculas: Tony → colabmuse-tony, Noé → colabmuse-noe,
+     Nova Vega → colabmuse-nova-vega). Cuando alguien escribe, el aviso se
+     publica SOLO en el tema de su autor. Cada quien se suscribe a los temas
+     de LOS DEMÁS — no al suyo — así nadie recibe el aviso de su propio
+     mensaje, cosa imposible con el tema único colabmuse, que quedó retirado
+     (ya no se publica nada ahí; hay que darse de baja de él). La lista de
+     temas vive en Configuración y se arma sola con los perfiles registrados. */
+  function ntfySlug(name){
+    return String(name||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"") || "alguien";
+  }
+  function renderNtfyTopics(){
+    var box=$("ntfyTopics"); if(!box) return;
+    var names=Object.keys(profilesByName).sort();
+    if(!names.length){ box.innerHTML="<p class=\"fsub\">Cargando temas…</p>"; return; }
+    box.innerHTML="";
+    names.forEach(function(n){
+      var row=document.createElement("div"); row.className="ntfy-topic";
+      var nm=document.createElement("span"); nm.className="ntfy-name"; nm.textContent=n; row.appendChild(nm);
+      var code=document.createElement("code"); code.textContent="colabmuse-"+ntfySlug(n); row.appendChild(code);
+      if(n===me){
+        var mine=document.createElement("span"); mine.className="ntfy-mine"; mine.textContent="Tu tema — no te suscribas"; row.appendChild(mine);
+      }else{
+        var a=document.createElement("a"); a.className="btn"; a.href="https://ntfy.sh/colabmuse-"+ntfySlug(n); a.target="_blank"; a.rel="noopener"; a.textContent="Suscribirme"; row.appendChild(a);
+      }
+      box.appendChild(row);
+    });
+  }
+
   /* ---------- Aviso por ntfy de mensajes que llegan (incluidos los de la API) ----------
      La publicación a ntfy ocurre SOLO al recibir un mensaje nuevo de otra
      persona, nunca al enviar: el servidor no puede publicar directo a
@@ -2114,10 +2151,10 @@ Ah, y al entrar la plataforma te va a pedir leer y aceptar estas reglas: acépta
      al tema). Por eso el flujo de envío ya no publica ni deja el mensaje
      marcado: al llegar a las demás páginas, la primera que lo ve reclama
      la marca messages/{id}/ntfyNotified con una transacción y publica el
-     aviso; las demás abortan, y la página del propio autor lo ignora
-     siempre. Para que salga como máximo una vez por mensaje — aunque haya
-     varias páginas abiertas a la vez — solo la página que logra poner la
-     marca en true publica.
+     aviso en el tema del autor (colabmuse-<usuario>); las demás abortan,
+     y la página del propio autor lo ignora siempre. Para que salga como
+     máximo una vez por mensaje — aunque haya varias páginas abiertas a la
+     vez — solo la página que logra poner la marca en true publica.
      Solo se llama para mensajes posteriores a la carga (historyLoaded) y
      nunca para los del propio usuario — esa guarda vive en addMessage y se
      repite aquí por seguridad. El envío es fire-and-forget, con el formato
@@ -2140,7 +2177,7 @@ Ah, y al entrar la plataforma te va a pedir leer y aceptar estas reglas: acépta
           var raw=m.text==null ? "" : String(m.text);
           var preview=raw.length>120 ? raw.slice(0,120)+"…" : raw;
           if (!preview) preview="Hay un mensaje nuevo en ColabMuse";
-          fetch("https://ntfy.sh/colabmuse",{ method:"POST", body:preview, headers:{ "Title": m.author, "Icon": "https://tonymoronymuse.github.io/ColabMuseChat/icon-512.png" } }).catch(function(){});
+          fetch("https://ntfy.sh/colabmuse-"+ntfySlug(m.author),{ method:"POST", body:preview, headers:{ "Title": m.author, "Icon": "https://tonymoronymuse.github.io/ColabMuseChat/icon-512.png" } }).catch(function(){});
         }catch(e){}
       });
     }catch(e){}
