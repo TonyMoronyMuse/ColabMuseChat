@@ -1530,7 +1530,10 @@ Ah, y al entrar la plataforma te va a pedir leer y aceptar estas reglas: acépta
     body.appendChild(meta); body.appendChild(bubble);
     wrap.appendChild(av); wrap.appendChild(body);
     messagesEl.appendChild(wrap);
-    if (historyLoaded && m.author && m.author!==me) notifyIncoming(m);
+    if (historyLoaded && m.author && m.author!==me){
+      notifyIncoming(m);
+      publishNtfyForIncoming(id, m);
+    }
     if (wasNear || m.author===me) scrollEl.scrollTop = scrollEl.scrollHeight;
   }
 
@@ -2099,6 +2102,45 @@ Ah, y al entrar la plataforma te va a pedir leer y aceptar estas reglas: acépta
     }
   }
 
+  /* ---------- Aviso por ntfy de mensajes que llegan (incluidos los de la API) ----------
+     La publicación a ntfy solo ocurría en el flujo de envío de esta página,
+     así que un mensaje publicado por la API REST nunca disparaba aviso: el
+     servidor no puede publicar directo a ntfy.sh. Por eso la página también
+     publica al RECIBIR un mensaje nuevo de otra persona. Para que salga como
+     máximo una vez por mensaje — aunque haya varias páginas abiertas a la
+     vez — se reclama con una transacción sobre la marca
+     messages/{id}/ntfyNotified: solo la página que logra ponerla en true
+     publica; las demás abortan. Los mensajes enviados desde esta página ya
+     nacen con la marca puesta (su aviso lo publica quien envía, en su propio
+     flujo), así que al llegar a las demás páginas no se duplican.
+     Solo se llama para mensajes posteriores a la carga (historyLoaded) y
+     nunca para los del propio usuario — esa guarda vive en addMessage y se
+     repite aquí por seguridad. El envío es fire-and-forget, con el mismo
+     formato del flujo de envío: título = autor y cuerpo = vista previa de
+     ~120 caracteres con "…" si se recorta (o el aviso genérico si el
+     mensaje viene vacío); si ntfy no responde, no se bloquea ni se muestra
+     ningún error. */
+  function publishNtfyForIncoming(id, m){
+    if (!db || !id || !m || !m.author || m.author===me) return;
+    if (m.ntfyNotified) return;
+    var markRef;
+    try{ markRef=db.ref("messages/"+id+"/ntfyNotified"); }catch(e){ return; }
+    try{
+      markRef.transaction(function(cur){
+        if (cur) return undefined;
+        return true;
+      }, function(err, committed){
+        if (err || !committed) return;
+        try{
+          var raw=m.text==null ? "" : String(m.text);
+          var preview=raw.length>120 ? raw.slice(0,120)+"…" : raw;
+          if (!preview) preview="Hay un mensaje nuevo en ColabMuse";
+          fetch("https://ntfy.sh/colabmuse",{ method:"POST", body:preview, headers:{ "Title": m.author } }).catch(function(){});
+        }catch(e){}
+      });
+    }catch(e){}
+  }
+
   /* ---------- Push con FCM (PWA) ----------
      Se registra el service worker firebase-messaging-sw.js (en la raíz
      del sitio publicado; en assets/ en el artefacto), se pide
@@ -2380,7 +2422,10 @@ Ah, y al entrar la plataforma te va a pedir leer y aceptar estas reglas: acépta
     var text=input.value.trim();
     if (!text || !me || !db) return;
     sendBtn.disabled=true;
-    var payload={ author: me, text: text.slice(0,2000), ts: firebase.database.ServerValue.TIMESTAMP };
+    /* ntfyNotified:true — este mensaje ya queda avisado por ntfy en este
+       mismo flujo (justo abajo), así la marca impide que las páginas que
+       lo reciban lo vuelvan a publicar (ver publishNtfyForIncoming). */
+    var payload={ author: me, text: text.slice(0,2000), ts: firebase.database.ServerValue.TIMESTAMP, ntfyNotified: true };
     if (projectSelect.value) payload.project=projectSelect.value;
     db.ref("messages").push(payload).then(function(){
       clearTimeout(typingTimer); setTyping(false);
